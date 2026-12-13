@@ -53,7 +53,10 @@ npm run build && npm start
 3. **Collections.** The four collections are placeholders. Edit or replace them
    in `src/content/collections.ts`.
 4. **Other socials.** Only Instagram (`@loka.a_np`) is real. Add TikTok and Facebook to `site.socials`.
-5. **Site URL.** Set `NEXT_PUBLIC_SITE_URL` (used for canonical URLs, sitemap, Open Graph).
+5. **Site URL.** On Vercel the production domain is picked up automatically. When a
+   custom domain is added, set `NEXT_PUBLIC_SITE_URL` (e.g. `https://lokaa.com.np`).
+   Link previews: each page sets its own 1200×630 image via `pageMetadata()` in
+   `src/lib/metadata.ts`.
 
 ### Contact
 

@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+
+import { images } from "@/content/images";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import { ArchHero } from "@/components/home/ArchHero";
 import { Manifesto } from "@/components/home/Manifesto";
 import { CollectionsRail } from "@/components/home/CollectionsRail";
@@ -7,6 +12,12 @@ import { Editorial } from "@/components/home/Editorial";
 import { Visit } from "@/components/home/Visit";
 import { FinalCta } from "@/components/home/FinalCta";
 import { ArrowLink } from "@/components/ui/primitives";
+
+export const metadata: Metadata = pageMetadata({
+  description: site.description,
+  path: "/",
+  image: images.rustField,
+});
 
 export default function HomePage() {
   return (

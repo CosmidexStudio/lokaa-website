@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { collections, getCollection, getNextCollection, toneStyles } from "@/content/collections";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { EditorialImage } from "@/components/ui/EditorialImage";
@@ -20,15 +21,12 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const collection = getCollection(slug);
   if (!collection) return { title: "Collection not found" };
-  return {
+  return pageMetadata({
     title: collection.title,
     description: collection.summary,
-    alternates: { canonical: `/collections/${collection.slug}` },
-    openGraph: {
-      title: `${collection.title} | ${site.name}`,
-      description: collection.summary,
-    },
-  };
+    path: `/collections/${collection.slug}`,
+    image: collection.cover,
+  });
 }
 
 /** Frame ratio + placement for each gallery slot, for an editorial rhythm. */

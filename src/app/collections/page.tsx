@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { collections } from "@/content/collections";
+import { images } from "@/content/images";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { CollectionIndex } from "@/components/collections/CollectionIndex";
@@ -10,12 +12,13 @@ import { PageIntro } from "@/components/ui/PageIntro";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Collections",
   description:
     "Explore LOKAA's collections of merino wool and knitwear: everyday essentials, timeless pieces and comfortable knits for every part of your day.",
-  alternates: { canonical: "/collections" },
-};
+  path: "/collections",
+  image: images.creamCardigan,
+});
 
 export default function CollectionsPage() {
   return (

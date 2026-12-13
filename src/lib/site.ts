@@ -11,8 +11,16 @@ export const site = {
   description:
     "LOKAA is a wool and knitwear label from Kathmandu. Pure merino and cozy knits, crafted for comfort and elegance. Your world, your comfort, your story.",
 
-  /** Used for canonical URLs, sitemap and Open Graph. Set NEXT_PUBLIC_SITE_URL in production. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Used for canonical URLs, sitemap and link previews. NEXT_PUBLIC_SITE_URL
+   * wins (set it when a custom domain is added); on Vercel the project's
+   * production domain is used automatically.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   location: {
     area: "Chabahil Ganeshthan",

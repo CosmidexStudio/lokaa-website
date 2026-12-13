@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 
 import { images } from "@/content/images";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { Manifesto } from "@/components/home/Manifesto";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink, Container, SectionLabel } from "@/components/ui/primitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Story",
   description:
     "LOKAA comes from the Sanskrit word Loka, meaning “world.” Discover the story and philosophy behind our merino wool and knitwear.",
-  alternates: { canonical: "/our-story" },
-};
+  path: "/our-story",
+  image: images.himalaya,
+});
 
 export default function OurStoryPage() {
   return (

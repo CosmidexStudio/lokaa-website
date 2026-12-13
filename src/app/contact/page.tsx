@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 
 import { images } from "@/content/images";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { RotatingBadge } from "@/components/brand/RotatingBadge";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Container } from "@/components/ui/primitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Get in touch with LOKAA. Ask about our merino wool and knitwear, visit us in Chabahil Ganeshthan, Kathmandu, or message us on Instagram to order.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+  image: images.rustHands,
+});
 
 export default function ContactPage() {
   return (
