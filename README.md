@@ -27,7 +27,7 @@ npm run build && npm start
 
 | What | File |
 |---|---|
-| Brand name, tagline, email, location, Instagram, socials | `src/lib/site.ts` |
+| Brand name, tagline, location, Instagram (profile + DM link), socials | `src/lib/site.ts` |
 | Every photograph (src, alt text, crop focus) | `src/content/images.ts` |
 | Collections (titles, copy, covers, galleries, colour `tone`) | `src/content/collections.ts` |
 | Colours, type scale, animation utilities | `src/app/globals.css` |
@@ -52,17 +52,14 @@ npm run build && npm start
    and `directionsUrl` in `src/lib/site.ts`.
 3. **Collections.** The four collections are placeholders. Edit or replace them
    in `src/content/collections.ts`.
-4. **Email.** `hello@lokaa.com.np` is a placeholder. Set the real inbox in `site.ts`.
-5. **Other socials.** Only Instagram (`@loka.a_np`) is real. Add more to `site.socials`.
-6. **Site URL.** Set `NEXT_PUBLIC_SITE_URL` (used for canonical URLs, sitemap, Open Graph).
+4. **Other socials.** Only Instagram (`@loka.a_np`) is real. Add TikTok and Facebook to `site.socials`.
+5. **Site URL.** Set `NEXT_PUBLIC_SITE_URL` (used for canonical URLs, sitemap, Open Graph).
 
-### Contact form
+### Contact
 
-There is no backend yet. The form validates input and then says honestly that the
-message was **not** sent. It offers "Send by email" (pre-filled) and Instagram instead.
-To deliver messages, set `NEXT_PUBLIC_CONTACT_ENDPOINT` to any endpoint that
-accepts a JSON `POST` of `{ name, email, subject, message }` (e.g. Formspree), or
-replace `submitContact` in `src/lib/contact.ts` with your own API route.
+LOKAA has no email on purpose: Instagram (plus TikTok and Facebook) is the
+primary contact. The contact page's "Message us" button opens a DM via
+`site.instagramDm` (`https://ig.me/m/loka.a_np`).
 
 ## Logo
 

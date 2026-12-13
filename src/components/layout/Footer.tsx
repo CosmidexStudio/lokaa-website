@@ -35,12 +35,8 @@ export function Footer() {
               <span className="sr-only">(Instagram, opens in a new tab)</span>
             </a>
             <p className="mt-6 max-w-md leading-relaxed text-ivory/70">
-              Questions about a piece, sizes or delivery? Message us on Instagram,
-              or write to{" "}
-              <a href={`mailto:${site.email}`} className="link-underline text-ivory">
-                {site.email}
-              </a>
-              .
+              Questions about a piece, sizes or delivery? Send us a DM on
+              Instagram. It&apos;s where we answer everything and take orders.
             </p>
           </div>
           <div className="hidden justify-end md:col-span-3 md:flex">

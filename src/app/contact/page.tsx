@@ -4,7 +4,6 @@ import { images } from "@/content/images";
 import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { RotatingBadge } from "@/components/brand/RotatingBadge";
-import { ContactForm } from "@/components/contact/ContactForm";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Container } from "@/components/ui/primitives";
 
@@ -35,8 +34,8 @@ export default function ContactPage() {
             style={{ ["--delay" as string]: "350ms" }}
           >
             A question about a piece, sizing or delivery? A little note to say
-            hello? Write to us below, or message us on Instagram, where we take
-            orders.
+            hello? Send us a DM on Instagram. It&apos;s where we answer
+            everything and take orders.
           </p>
 
           <dl className="mt-14 grid max-w-md gap-8 border-t border-charcoal/15 pt-10 sm:grid-cols-2">
@@ -50,14 +49,6 @@ export default function ContactPage() {
                   className="inline-flex items-center gap-2 text-forest hover:opacity-70"
                 >
                   <InstagramIcon /> {site.instagram.handle}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-forest/60">Email</dt>
-              <dd className="mt-3">
-                <a href={`mailto:${site.email}`} className="link-underline text-forest">
-                  {site.email}
                 </a>
               </dd>
             </div>
@@ -97,13 +88,52 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Right: form */}
-        <section aria-labelledby="form-title" className="lg:col-span-6 lg:col-start-7 lg:pt-28">
-          <h2 id="form-title" className="font-serif text-title font-light text-forest">
-            Send us a message
+        {/* Right: message us */}
+        <section
+          aria-labelledby="dm-title"
+          className="self-start bg-forest px-7 py-12 text-ivory md:px-12 md:py-16 lg:col-span-6 lg:col-start-7 lg:mt-28"
+        >
+          <p className="eyebrow text-butter">Message us</p>
+          <h2 id="dm-title" className="mt-6 font-serif text-[clamp(2.5rem,4.4vw,4.25rem)] font-light leading-[0.95]">
+            The quickest way to us is <span className="italic">a DM.</span>
           </h2>
-          <div className="mt-12">
-            <ContactForm />
+          <p className="mt-6 max-w-md leading-relaxed text-ivory/75">
+            We reply to every message on Instagram, whether you&apos;re ordering a
+            piece or just have a question.
+          </p>
+
+          <h3 className="eyebrow mt-12 text-ivory/50">It helps to include</h3>
+          <ul className="mt-5 divide-y divide-ivory/15 border-y border-ivory/15">
+            {[
+              "The piece you like, or a screenshot of it",
+              "Your size and preferred colour",
+              "Where in Nepal we should deliver",
+            ].map((item) => (
+              <li key={item} className="flex items-baseline gap-4 py-4 text-ivory/85">
+                <span aria-hidden="true" className="text-butter">✦</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a
+              href={site.instagramDm}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-full bg-ivory px-7 py-4 text-sm font-medium text-forest transition-colors duration-300 hover:bg-butter"
+            >
+              <InstagramIcon /> Message {site.instagram.handle}
+              <span className="sr-only">(opens Instagram in a new tab)</span>
+            </a>
+            <a
+              href={site.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="eyebrow link-underline text-ivory/80"
+            >
+              See our profile ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </section>
       </Container>

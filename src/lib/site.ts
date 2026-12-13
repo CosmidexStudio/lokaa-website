@@ -14,9 +14,6 @@ export const site = {
   /** Used for canonical URLs, sitemap and Open Graph. Set NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  /** PLACEHOLDER: confirm the real inbox before launch. */
-  email: "hello@lokaa.com.np",
-
   location: {
     area: "Chabahil Ganeshthan",
     city: "Kathmandu",
@@ -35,6 +32,9 @@ export const site = {
 
   delivery: "Nationwide delivery across Nepal",
   ordering: "To order, send us a message on Instagram.",
+
+  /** Opens a direct message to LOKAA in Instagram (app or web). */
+  instagramDm: "https://ig.me/m/loka.a_np",
 
   instagram: {
     handle: "@loka.a_np",
