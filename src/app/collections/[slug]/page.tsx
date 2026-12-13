@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink, Container } from "@/components/ui/primitives";
+import { ArrowLink, ButtonLink, Container } from "@/components/ui/primitives";
 
 export function generateStaticParams() {
   return collections.map((c) => ({ slug: c.slug }));
@@ -178,6 +178,11 @@ async function CollectionContent({ params }: { params: Promise<{ slug: string }>
             <ButtonLink href={site.instagram.url} external className="mt-8">
               <InstagramIcon /> Message us on Instagram
             </ButtonLink>
+            <div className="mt-6">
+              <ArrowLink href="/merino" className="text-forest">
+                Why merino, and how to care for it
+              </ArrowLink>
+            </div>
           </Reveal>
         </Container>
       </section>

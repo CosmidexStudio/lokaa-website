@@ -12,7 +12,7 @@ import { getLenis } from "@/lib/lenis";
 
 /** Routes whose first section is dark (ivory header text at the top). */
 const hasDarkOpening = (pathname: string | null) =>
-  !!pathname && /^\/collections\/[^/]+/.test(pathname);
+  !!pathname && (/^\/collections\/[^/]+/.test(pathname) || pathname === "/merino");
 
 export function Header({ pathname }: { pathname?: string | null }) {
   if (pathname !== undefined) return <HeaderView pathname={pathname} />;
@@ -58,8 +58,8 @@ function HeaderView({ pathname }: { pathname: string | null }) {
   const light = overlay || open; // ivory text on a dark background
   const bare = !scrolled || open; // no bar behind the header at the very top
 
-  const left = navigation.slice(0, 2);
-  const right = navigation.slice(2);
+  const left = navigation.slice(0, 3);
+  const right = navigation.slice(3);
 
   const linkClass = (href: string) =>
     `eyebrow relative py-2 transition-opacity duration-300 hover:opacity-60 ${

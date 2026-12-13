@@ -1,7 +1,7 @@
 import { images } from "@/content/images";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
-import { Container, SectionLabel } from "@/components/ui/primitives";
+import { ArrowLink, Container, SectionLabel } from "@/components/ui/primitives";
 
 const qualities = [
   {
@@ -80,6 +80,12 @@ export function Merino() {
                 </li>
               ))}
             </ul>
+
+            <Reveal delay={0.2}>
+              <ArrowLink href="/merino" className="mt-10 text-butter">
+                Merino explained, and how to care for it
+              </ArrowLink>
+            </Reveal>
           </div>
 
           <div className="order-first md:order-none md:col-span-3 md:col-start-10 md:-mt-[16vw]">

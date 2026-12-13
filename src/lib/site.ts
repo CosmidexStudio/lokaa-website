@@ -68,6 +68,7 @@ export const site = {
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "Collections", href: "/collections" },
+  { label: "Merino", href: "/merino" },
   { label: "Our Story", href: "/our-story" },
   { label: "Contact", href: "/contact" },
 ] as const;
