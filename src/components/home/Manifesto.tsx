@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 
+import { useStill } from "@/lib/useStill";
 import { Logo } from "@/components/brand/Logo";
 import { Container, SectionLabel } from "@/components/ui/primitives";
 
@@ -85,7 +86,7 @@ function Word({
   range: [number, number];
   em: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const opacity = useTransform(progress, range, [reduce ? 1 : 0.16, 1]);
   return (
     <>

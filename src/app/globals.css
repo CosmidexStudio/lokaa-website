@@ -19,6 +19,10 @@
   --color-clay: #9a4a2a;
   --color-clay-deep: #6e3119;
   --color-butter: #e9c46a;
+  /* The red of the Wrap Blouse: used only for the yarn */
+  --color-yarn: #b01f2e;
+  /* Backdrop of the grey cardigan photo, so it sits on the page unframed */
+  --color-linen: #f3ece2;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -187,23 +191,6 @@ html[data-seen] .curtain {
     opacity: 0.35;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.24 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@utility animate-marquee {
-  animation: marquee 60s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 }
 

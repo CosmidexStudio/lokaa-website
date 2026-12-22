@@ -7,14 +7,15 @@ import {
   motion,
   type MotionValue,
   useMotionTemplate,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 
+import { useStill } from "@/lib/useStill";
 import { images } from "@/content/images";
 import { site } from "@/lib/site";
 import { RotatingBadge } from "@/components/brand/RotatingBadge";
+import { Yarn } from "@/components/knit/Yarn";
 import { ButtonLink } from "@/components/ui/primitives";
 
 /** Sized by width, but never so tall that the two lines reach the arch. */
@@ -30,7 +31,7 @@ const headlineType =
  */
 export function ArchHero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
@@ -81,8 +82,9 @@ export function ArchHero() {
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className={`relative bg-ivory [--gutter:max(2.5rem,calc(50vw-47.5rem))] ${reduce ? "h-svh" : "h-[190svh]"}`}
+      className={`relative isolate bg-ivory [--gutter:max(2.5rem,calc(50vw-47.5rem))] ${reduce ? "h-svh" : "h-[190svh]"}`}
     >
+      <Yarn route="hero" />
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* Corner labels */}
         <div className="pointer-events-none absolute inset-x-0 top-24 z-0 hidden justify-between md:flex px-5 text-forest md:top-28 md:px-(--gutter)">

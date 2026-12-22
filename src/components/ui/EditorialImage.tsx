@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 
+import { useStill } from "@/lib/useStill";
 import type { SiteImage } from "@/content/images";
 
 type EditorialImageProps = {
@@ -36,7 +37,7 @@ export function EditorialImage({
   quality,
 }: EditorialImageProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const usesParallax = parallax > 0 && !reduce;
 
   const { scrollYProgress } = useScroll({
@@ -45,16 +46,15 @@ export function EditorialImage({
   });
   const y = useTransform(scrollYProgress, [0, 1], [`-${parallax}%`, `${parallax}%`]);
 
-  const animateIn = reveal && !reduce;
-
   return (
     <motion.div
       ref={ref}
       className={`relative overflow-hidden bg-sand ${className}`}
-      initial={animateIn ? { clipPath: "inset(10% 0% 0% 0%)", opacity: 0 } : false}
-      whileInView={animateIn ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : undefined}
+      initial={reveal ? { clipPath: "inset(10% 0% 0% 0%)", opacity: 0 } : false}
+      whileInView={reveal ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : undefined}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+      // Still visitors get the photo at once; it must not stay in its hidden state.
+      transition={{ duration: reduce ? 0 : 1.3, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
         className={`absolute inset-x-0 ${usesParallax ? "-top-[10%] h-[120%]" : "inset-y-0"}`}

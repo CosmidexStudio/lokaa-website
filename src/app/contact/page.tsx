@@ -81,7 +81,7 @@ export default function ContactPage() {
         <Container>
           <Reveal>
             <h2 id="helpful-title" className="font-serif text-headline font-light">
-              It helps <span className="italic text-butter">to tell us.</span>
+              It helps to tell us.
             </h2>
           </Reveal>
           <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3">

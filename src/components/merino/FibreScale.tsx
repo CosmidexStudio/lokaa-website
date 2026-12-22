@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
+import { useStill } from "@/lib/useStill";
 /**
  * Fibre thickness, drawn to relative scale: merino is fine and wavy (its
  * natural crimp), ordinary wool coarser, a human hair thicker still.
@@ -34,7 +35,7 @@ const fibres = [
 ];
 
 export function FibreScale() {
-  const reduce = useReducedMotion();
+  const reduce = useStill();
 
   return (
     <figure>
@@ -58,10 +59,10 @@ export function FibreScale() {
                 strokeWidth={f.width}
                 vectorEffect="non-scaling-stroke"
                 className={f.tone}
-                initial={reduce ? false : { pathLength: 0 }}
+                initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                transition={{ duration: 1.8, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: reduce ? 0 : 1.8, delay: reduce ? 0 : 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
               />
             </svg>
           </li>

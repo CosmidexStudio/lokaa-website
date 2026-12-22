@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { Manifesto } from "@/components/home/Manifesto";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink, Container, SectionLabel } from "@/components/ui/primitives";
+import { ButtonLink, Container } from "@/components/ui/primitives";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Story",
@@ -68,21 +68,21 @@ export default function OurStoryPage() {
       </header>
 
       {/* The meaning: colour chapter in clay */}
-      <section aria-labelledby="meaning-title" className="grain grid bg-clay-deep text-ivory md:grid-cols-2">
+      <section aria-labelledby="meaning-title" className="grain relative z-10 grid bg-clay-deep text-ivory md:grid-cols-12">
         <EditorialImage
           image={images.batwingOatStreet}
-          className="aspect-[4/5] md:aspect-auto md:min-h-[max(44rem,56vw)]"
-          sizes="(min-width: 768px) 60vw, 100vw"
+          className="aspect-[4/5] md:col-span-6 md:-mb-32 md:mt-20 md:aspect-[4/5]"
+          sizes="(min-width: 768px) 50vw, 100vw"
           quality={85}
           parallax={5}
         />
-        <div className="flex flex-col justify-center px-5 py-20 md:px-10 md:py-28 lg:px-20">
+        <div className="flex flex-col justify-center px-5 py-20 md:col-span-6 md:px-10 md:py-28 lg:px-20">
           <Reveal>
             <h2
               id="meaning-title"
               className="font-serif text-[clamp(2.75rem,5vw,5.5rem)] font-light leading-[0.98]"
             >
-              LOKAA comes from <em>Loka</em>, <span className="italic text-butter">meaning “world.”</span>
+              LOKAA comes from Loka, meaning “world.”
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
@@ -97,7 +97,7 @@ export default function OurStoryPage() {
       </section>
 
       {/* Our philosophy */}
-      <section aria-labelledby="philosophy-title" className="grain bg-sand py-24 md:py-36">
+      <section aria-labelledby="philosophy-title" className="grain bg-sand pb-24 pt-24 md:pb-36 md:pt-72">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="relative lg:col-span-6">
             <EditorialImage
@@ -116,14 +116,9 @@ export default function OurStoryPage() {
           </div>
 
           <div className="pt-8 lg:col-span-5 lg:col-start-8 lg:pt-20">
-            <Reveal>
-              <SectionLabel className="text-forest">
-                Our philosophy
-              </SectionLabel>
-            </Reveal>
             <Reveal delay={0.1}>
               <h2 id="philosophy-title" className="mt-8 font-serif text-headline font-light text-forest">
-                More than fabric, <span className="italic">colour or fashion.</span>
+                More than fabric, colour or fashion.
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
@@ -155,14 +150,9 @@ export default function OurStoryPage() {
       <section aria-labelledby="everyday-title" className="bg-ivory py-24 md:py-36">
         <Container className="grid gap-y-14 md:grid-cols-12 md:gap-x-8">
           <div className="md:col-span-5">
-            <Reveal>
-              <SectionLabel className="text-forest">
-                Everyday moments
-              </SectionLabel>
-            </Reveal>
             <Reveal delay={0.1}>
               <h2 id="everyday-title" className="mt-8 font-serif text-headline font-light text-forest">
-                The warmth of <span className="italic">ordinary days.</span>
+                The warmth of ordinary days.
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
@@ -206,14 +196,9 @@ export default function OurStoryPage() {
         </div>
         <Container className="py-32 md:py-48">
           <div className="max-w-xl">
-            <Reveal>
-              <SectionLabel className="text-ivory/80">
-                Where we are
-              </SectionLabel>
-            </Reveal>
             <Reveal delay={0.1}>
               <h2 id="home-title" className="mt-8 font-serif text-headline font-light">
-                From our home <span className="italic">in Kathmandu.</span>
+                From our home in Kathmandu.
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
@@ -227,18 +212,14 @@ export default function OurStoryPage() {
       </section>
 
       {/* Closing */}
-      <section className="grain bg-butter py-28 md:py-40">
+      <section className="grain bg-butter pb-52 pt-28 md:pb-64 md:pt-40">
         <Container className="text-center">
           <Reveal>
             <p className="mx-auto max-w-5xl font-serif text-[clamp(2.75rem,6vw,6.5rem)] font-light leading-[0.98] text-forest-deep">
-              Because sometimes, the most meaningful things are{" "}
-              <span className="italic text-clay-deep">the simplest ones.</span>
+              Because sometimes, the most meaningful things are the simplest ones.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="eyebrow mt-12 text-forest-deep">
-              LOKAA · Your world, your comfort, your story.
-            </p>
             <ButtonLink href="/collections" className="mt-12">
               Explore the collection
             </ButtonLink>

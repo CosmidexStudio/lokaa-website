@@ -1,7 +1,7 @@
 import { images } from "@/content/images";
-import { RotatingBadge } from "@/components/brand/RotatingBadge";
+import { KnitEdge } from "@/components/knit/KnitEdge";
+import { Yarn } from "@/components/knit/Yarn";
 import { EditorialImage } from "@/components/ui/EditorialImage";
-import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink, Container } from "@/components/ui/primitives";
 
 const qualities = [
@@ -19,53 +19,44 @@ const qualities = [
   },
 ];
 
-/** Colour chapter in moss: what every piece is made of. */
+/** What every piece is made of. The photo is worked across the knitted edge. */
 export function Merino() {
   return (
     <section
       aria-labelledby="merino-title"
-      className="grain relative overflow-hidden bg-moss-deep py-20 text-ivory md:py-28"
+      className="relative isolate bg-ivory pb-28 pt-36 text-ivory md:pb-36 md:pt-72"
     >
-      <Container className="grid gap-12 md:grid-cols-12 md:items-center md:gap-8">
-        <div className="relative md:col-span-5">
-          <EditorialImage
-            image={images.batwingOatClose}
-            className="arch aspect-[4/5]"
-            sizes="(min-width: 768px) 40vw, 100vw"
-            parallax={5}
-          />
-          <RotatingBadge
-            id="merino-badge"
-            tone="ivory"
-            text="Soft · Warm · Breathable · Natural · "
-            className="absolute! -bottom-8 right-4 size-28 bg-moss-deep md:-right-10 md:size-36"
-          />
+      <div className="grain absolute! inset-x-0 bottom-0 top-36 -z-[2] bg-moss-deep md:top-72">
+        <KnitEdge className="text-moss-deep" />
+      </div>
+      <Yarn route="merino" />
+      <Container className="grid gap-14 md:grid-cols-12 md:gap-8">
+        <div className="-mt-16 mr-10 md:col-span-5 md:-mt-40 md:mr-0">
+          <div data-yarn="photo">
+            <EditorialImage
+              image={images.batwingOatClose}
+              className="arch aspect-[4/5]"
+              sizes="(min-width: 768px) 40vw, 100vw"
+            />
+          </div>
         </div>
 
-        <div className="md:col-span-6 md:col-start-7">
+        <div className="md:col-span-6 md:col-start-7 md:pt-24">
           <h2
             id="merino-title"
-            className="font-serif text-[clamp(3.25rem,7.4vw,7.5rem)] font-light leading-[0.9] tracking-[-0.02em]"
+            className="font-serif text-[clamp(3.75rem,9.4vw,10rem)] font-light leading-[0.82] tracking-[-0.03em]"
           >
-            100% <span className="italic text-butter">merino wool.</span>
+            100% <span className="block italic text-butter">merino wool.</span>
           </h2>
-          <Reveal>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-ivory/85">
-              Every LOKAA knit is made from one of the softest wools there is,
-              and nothing else.
-            </p>
-          </Reveal>
-
-          <ul className="mt-10">
+          <dl className="mt-14 space-y-8 lg:mt-20">
             {qualities.map((q) => (
-              <li key={q.title} className="border-t border-ivory/25 py-5">
-                <h3 className="font-serif text-2xl md:text-3xl">{q.title}</h3>
-                <p className="mt-1.5 max-w-lg leading-relaxed text-ivory/80">{q.body}</p>
-              </li>
+              <div key={q.title} className="grid gap-x-8 gap-y-1 lg:grid-cols-[2fr_3fr]">
+                <dt className="font-serif text-2xl leading-tight md:text-3xl">{q.title}</dt>
+                <dd className="max-w-md leading-relaxed text-ivory/85">{q.body}</dd>
+              </div>
             ))}
-          </ul>
-
-          <ArrowLink href="/merino" className="mt-6 text-butter">
+          </dl>
+          <ArrowLink href="/merino" className="mt-12 text-butter">
             About merino, and how to care for it
           </ArrowLink>
         </div>

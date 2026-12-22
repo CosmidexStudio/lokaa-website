@@ -1,12 +1,14 @@
 import Link from "next/link";
 
+import { KnitEdge } from "@/components/knit/KnitEdge";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { navigation, site } from "@/lib/site";
 import { BackToTop, FooterWordmark, KathmanduTime } from "./FooterParts";
 
 export function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-forest-deep text-ivory">
+    <footer className="grain relative bg-forest-deep text-ivory">
+      <KnitEdge className="text-forest-deep" />
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         {/* 1 — Directory */}
         <div className="grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-28">

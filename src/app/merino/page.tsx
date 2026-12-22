@@ -197,7 +197,7 @@ export default function MerinoPage() {
           <div className="md:col-span-5 md:col-start-8">
             <Reveal>
               <h2 id="ours-title" className="font-serif text-headline font-light text-forest">
-                Our knits are <span className="italic text-clay">100% merino.</span>
+                Our knits are 100% merino.
               </h2>
               <div className="mt-7 max-w-lg space-y-4 text-lg leading-relaxed text-charcoal/85">
                 <p>
@@ -254,7 +254,7 @@ export default function MerinoPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 id="qualities-title" className="mt-8 font-serif text-headline font-light text-forest">
-                  Comfort you can <span className="italic text-clay">feel.</span>
+                  Comfort you can feel.
                 </h2>
               </Reveal>
               <div className="relative mt-12 w-4/5 md:w-3/5 lg:w-4/5">
@@ -294,7 +294,7 @@ export default function MerinoPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 id="compare-title" className="mt-8 font-serif text-headline font-light text-forest">
-                  Merino, wool <span className="italic">and acrylic.</span>
+                  Merino, wool and acrylic.
                 </h2>
               </Reveal>
             </div>
@@ -385,7 +385,7 @@ export default function MerinoPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 id="glance-title" className="mt-8 font-serif text-headline font-light">
-                  A little gentleness <span className="italic text-butter">goes a long way.</span>
+                  A little gentleness goes a long way.
                 </h2>
               </Reveal>
             </div>
@@ -407,7 +407,7 @@ export default function MerinoPage() {
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <h2 id="care-title" className="font-serif text-headline font-light text-forest">
-              Step <span className="italic text-clay">by step.</span>
+              Step by step.
             </h2>
             <p className="mt-6 max-w-sm leading-relaxed text-charcoal/85">
               The short version: wash cool, dry flat, fold, and air it out
@@ -447,7 +447,7 @@ export default function MerinoPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <h2 id="faq-title" className="mt-8 font-serif text-headline font-light">
-                Things people <span className="italic text-butter">often ask.</span>
+                Things people often ask.
               </h2>
             </Reveal>
           </div>
@@ -469,7 +469,7 @@ export default function MerinoPage() {
       </section>
 
       {/* Ask us */}
-      <section className="overflow-hidden bg-ivory py-20 md:py-28">
+      <section className="overflow-hidden bg-ivory pb-40 pt-20 md:pb-52 md:pt-28">
         <Container className="grid items-center gap-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <EditorialImage
@@ -482,7 +482,7 @@ export default function MerinoPage() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal>
               <h2 className="font-serif text-[clamp(3rem,7vw,7.5rem)] font-light leading-[0.9] text-forest">
-                A question about <span className="italic text-clay">a piece?</span>
+                A question about a piece?
               </h2>
             </Reveal>
             <Reveal delay={0.15}>

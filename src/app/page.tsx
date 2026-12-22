@@ -4,7 +4,8 @@ import { images } from "@/content/images";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { ArchHero } from "@/components/home/ArchHero";
-import { CollectionGrid } from "@/components/home/CollectionGrid";
+import { Closing } from "@/components/home/Closing";
+import { CollectionRail } from "@/components/home/CollectionRail";
 import { Meaning } from "@/components/home/Meaning";
 import { Merino } from "@/components/home/Merino";
 import { Visit } from "@/components/home/Visit";
@@ -20,11 +21,12 @@ export default function HomePage() {
   return (
     <>
       <ArchHero />
-      <CollectionGrid />
       <Meaning />
+      <CollectionRail />
       <Merino />
       <HowToOrder />
       <Visit />
+      <Closing />
     </>
   );
 }

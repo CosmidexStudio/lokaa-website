@@ -174,7 +174,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
       {/* The rest of the collection */}
       <section
         aria-labelledby="more-title"
-        className={`py-20 md:py-28 ${product.gallery.length > 0 ? "bg-sand/50" : "bg-ivory"}`}
+        className={`pb-40 pt-20 md:pb-52 md:pt-28 ${product.gallery.length > 0 ? "bg-sand/50" : "bg-ivory"}`}
       >
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

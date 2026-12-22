@@ -1,15 +1,16 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 
+import { useStill } from "@/lib/useStill";
 import { Logo } from "@/components/brand/Logo";
 import { getLenis } from "@/lib/lenis";
 
 /** The full-width wordmark, rising out of the footer's bottom edge as it scrolls into view. */
 export function FooterWordmark() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["45%", "0%"]);
 
