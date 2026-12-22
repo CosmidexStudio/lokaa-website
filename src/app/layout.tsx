@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { Curtain } from "@/components/brand/Curtain";
+import { Curtain, curtainScript } from "@/components/brand/Curtain";
 import { site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -36,14 +36,15 @@ const devanagari = Noto_Serif_Devanagari({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Wool & Knitwear from Kathmandu`,
+    default: `${site.name} | 100% Merino Wool Knitwear from Kathmandu`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
     "LOKAA",
-    "merino wool",
+    "100% merino wool",
+    "merino sweaters",
     "knitwear",
     "Kathmandu",
     "Nepal",
@@ -91,7 +92,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} ${devanagari.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: curtainScript }} />
+      </head>
       <body className="flex min-h-svh flex-col bg-ivory font-sans text-charcoal">
         <a
           href="#main"

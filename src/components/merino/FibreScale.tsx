@@ -43,7 +43,7 @@ export function FibreScale() {
           <li key={f.name} className="grid gap-3 md:grid-cols-[13rem_1fr] md:items-center md:gap-8">
             <div>
               <p className="font-serif text-2xl">{f.name}</p>
-              <p className="mt-1 text-sm text-ivory/60">{f.size}</p>
+              <p className="mt-1 text-sm text-ivory/75">{f.size}</p>
             </div>
             <svg
               viewBox="0 0 600 60"
@@ -67,7 +67,7 @@ export function FibreScale() {
           </li>
         ))}
       </ul>
-      <figcaption className="mt-10 max-w-xl text-sm leading-relaxed text-ivory/55">
+      <figcaption className="mt-10 max-w-xl text-sm leading-relaxed text-ivory/75">
         Drawn to relative thickness. A micron is a thousandth of a millimetre.
         Figures are typical ranges for each fibre, not measurements of a
         specific garment.

@@ -10,9 +10,9 @@ const OG_HEIGHT = 630;
  * A 1200×630 link-preview image (WhatsApp, Facebook, Messenger, X, etc.).
  *
  * Unsplash placeholders are cropped by Unsplash itself around the image's
- * focus point and served as a light JPEG. Once real photos live in
- * /public/images, the local path is used as is (made absolute by
- * metadataBase), so ideally export them at 1200×630 too.
+ * focus point and served as a light JPEG. LOKAA's own photos use the
+ * matching 1200×630 crop in /public/images/og (made absolute by
+ * metadataBase).
  */
 export function previewImage(image: SiteImage) {
   let url = image.src;
@@ -32,6 +32,8 @@ export function previewImage(image: SiteImage) {
       fm: "jpg",
     });
     url = `${base}?${params}`;
+  } else if (url.startsWith("/images/products/")) {
+    url = url.replace("/images/products/", "/images/og/");
   }
 
   return { url, width: OG_WIDTH, height: OG_HEIGHT, alt: image.alt, type: "image/jpeg" };

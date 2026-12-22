@@ -13,9 +13,9 @@ export function PageIntro({
   id?: string;
 }) {
   return (
-    <header className="bg-ivory pb-16 pt-36 md:pb-24 md:pt-48">
+    <header className="bg-ivory pb-10 pt-28 md:pb-16 md:pt-40">
       <Container className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-9">
+        <div className="lg:col-span-8">
           <p
             className="eyebrow animate-fade-in text-forest"
             style={{ ["--delay" as string]: "100ms" }}
@@ -24,7 +24,7 @@ export function PageIntro({
           </p>
           <h1
             id={id}
-            className="mt-8 animate-fade-in font-serif text-[clamp(3.25rem,8.6vw,9.5rem)] font-light leading-[0.9] tracking-[-0.015em] text-forest"
+            className="mt-6 animate-fade-in font-serif text-[clamp(3rem,6.6vw,7rem)] font-light leading-[0.9] tracking-[-0.015em] text-forest"
             style={{ ["--delay" as string]: "200ms" }}
           >
             {title}
@@ -32,7 +32,7 @@ export function PageIntro({
         </div>
         {children && (
           <div
-            className="animate-fade-in self-end text-lg leading-relaxed text-charcoal/75 lg:col-span-3"
+            className="animate-fade-in self-end text-lg leading-relaxed text-charcoal/85 lg:col-span-4"
             style={{ ["--delay" as string]: "450ms" }}
           >
             {children}

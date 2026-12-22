@@ -60,22 +60,11 @@ const symbols = [
       </>
     ),
   },
-  {
-    label: "Fold, don't hang",
-    icon: (
-      <>
-        {/* hanger */}
-        <path {...stroke} d="M40 30 V24 A6 6 0 1 1 46 18" />
-        <path {...stroke} d="M40 30 L10 54 H70 Z" />
-        <Cross />
-      </>
-    ),
-  },
 ];
 
 export function CareSymbols() {
   return (
-    <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
       {symbols.map((s) => (
         <li key={s.label} className="flex flex-col items-center text-center">
           <svg viewBox="0 0 80 80" aria-hidden="true" className="size-20 text-ivory md:size-24">

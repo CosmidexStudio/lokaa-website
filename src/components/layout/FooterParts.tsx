@@ -41,7 +41,7 @@ export function KathmanduTime() {
 
   return (
     <span className="tabular-nums">
-      {time ?? "--:--"} <span className="text-ivory/50">NPT</span>
+      {time ?? "--:--"} <span className="text-ivory/75">NPT</span>
     </span>
   );
 }
@@ -55,7 +55,7 @@ export function BackToTop() {
         if (lenis) lenis.scrollTo(0);
         else window.scrollTo({ top: 0, behavior: "smooth" });
       }}
-      className="group eyebrow inline-flex items-center gap-3 text-ivory/70 transition-colors hover:text-ivory"
+      className="group eyebrow inline-flex items-center gap-3 text-ivory/80 transition-colors hover:text-ivory"
     >
       Back to top
       <span

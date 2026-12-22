@@ -11,7 +11,7 @@ import { ButtonLink, Container, SectionLabel } from "@/components/ui/primitives"
 export const metadata: Metadata = pageMetadata({
   title: "Our Story",
   description:
-    "LOKAA comes from the Sanskrit word Loka, meaning “world.” Discover the story and philosophy behind our merino wool and knitwear.",
+    "LOKAA comes from the Sanskrit word Loka, meaning “world.” Discover the story and philosophy behind our merino wool knitwear.",
   path: "/our-story",
   image: images.himalaya,
 });
@@ -46,7 +46,7 @@ export default function OurStoryPage() {
                   <span className="italic">Loka</span>{" "}
                   <span className="text-base text-muted">(Sanskrit, n.)</span>
                 </p>
-                <p className="mt-2 leading-relaxed text-charcoal/75">
+                <p className="mt-2 leading-relaxed text-charcoal/85">
                   World; a realm; the place where life is lived.
                 </p>
               </div>
@@ -67,33 +67,33 @@ export default function OurStoryPage() {
         </Container>
       </header>
 
-      {/* The meaning */}
-      <section aria-labelledby="meaning-title" className="bg-ivory py-24 md:py-36">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <SectionLabel className="text-forest">
-                The meaning
-              </SectionLabel>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <Reveal>
-              <h2 id="meaning-title" className="font-serif text-title font-light leading-snug text-forest md:text-[2.75rem]">
-                LOKAA comes from the Sanskrit word <span className="italic">Loka</span>,
-                meaning “world.”
-              </h2>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="mt-10 max-w-xl text-lg leading-relaxed text-charcoal/80">
-                We chose it because clothing lives inside each of our worlds. It
-                is there in our routines, our memories, our comfort and our
-                small daily rituals. Your world is personal. What you wear in it
-                should feel that way too.
-              </p>
-            </Reveal>
-          </div>
-        </Container>
+      {/* The meaning: colour chapter in clay */}
+      <section aria-labelledby="meaning-title" className="grain grid bg-clay-deep text-ivory md:grid-cols-2">
+        <EditorialImage
+          image={images.batwingOatStreet}
+          className="aspect-[4/5] md:aspect-auto md:min-h-[max(44rem,56vw)]"
+          sizes="(min-width: 768px) 60vw, 100vw"
+          quality={85}
+          parallax={5}
+        />
+        <div className="flex flex-col justify-center px-5 py-20 md:px-10 md:py-28 lg:px-20">
+          <Reveal>
+            <h2
+              id="meaning-title"
+              className="font-serif text-[clamp(2.75rem,5vw,5.5rem)] font-light leading-[0.98]"
+            >
+              LOKAA comes from <em>Loka</em>, <span className="italic text-butter">meaning “world.”</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mt-10 max-w-lg text-lg leading-relaxed text-ivory/90">
+              We chose it because clothing lives inside each of our worlds. It
+              is there in our routines, our memories, our comfort and our
+              small daily rituals. Your world is personal. What you wear in it
+              should feel that way too.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Our philosophy */}
@@ -101,15 +101,15 @@ export default function OurStoryPage() {
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="relative lg:col-span-6">
             <EditorialImage
-              image={images.knitCollar}
+              image={images.cardiganGreyNeckline}
               className="aspect-[4/5]"
               sizes="(min-width: 1024px) 45vw, 100vw"
               parallax={6}
             />
             <div className="absolute -bottom-10 right-4 w-[38%] md:-right-10 lg:-right-16">
               <EditorialImage
-                image={images.softCardigan}
-                className="arch aspect-[3/4] ring-[10px] ring-sand"
+                image={images.cardiganOliveButton}
+                className="aspect-[4/5] ring-[10px] ring-sand"
                 sizes="(min-width: 1024px) 18vw, 38vw"
               />
             </div>
@@ -174,7 +174,7 @@ export default function OurStoryPage() {
             </Reveal>
             <div className="mt-14 hidden md:block md:w-2/3">
               <EditorialImage
-                image={images.stackShadow}
+                image={images.aiRedFlatlay}
                 className="aspect-[4/5]"
                 sizes="25vw"
               />
@@ -182,8 +182,8 @@ export default function OurStoryPage() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <EditorialImage
-              image={images.coastGrass}
-              className="arch aspect-[3/4]"
+              image={images.wrapTopRedSip}
+              className="aspect-[4/5]"
               sizes="(min-width: 768px) 48vw, 100vw"
               parallax={6}
             />
@@ -207,7 +207,7 @@ export default function OurStoryPage() {
         <Container className="py-32 md:py-48">
           <div className="max-w-xl">
             <Reveal>
-              <SectionLabel className="text-ivory/70">
+              <SectionLabel className="text-ivory/80">
                 Where we are
               </SectionLabel>
             </Reveal>
@@ -219,7 +219,7 @@ export default function OurStoryPage() {
             <Reveal delay={0.2}>
               <p className="mt-8 text-lg leading-relaxed text-ivory/85">
                 LOKAA&apos;s store is in {site.location.area}, {site.location.city}.
-                From there, our merino and knitwear travel to homes across Nepal.
+                From there, our merino knits travel to homes across Nepal.
               </p>
             </Reveal>
           </div>
@@ -227,20 +227,20 @@ export default function OurStoryPage() {
       </section>
 
       {/* Closing */}
-      <section className="bg-ivory py-28 md:py-40">
+      <section className="grain bg-butter py-28 md:py-40">
         <Container className="text-center">
           <Reveal>
-            <p className="mx-auto max-w-5xl font-serif text-[clamp(2.75rem,6vw,6.5rem)] font-light leading-[0.98] text-forest">
+            <p className="mx-auto max-w-5xl font-serif text-[clamp(2.75rem,6vw,6.5rem)] font-light leading-[0.98] text-forest-deep">
               Because sometimes, the most meaningful things are{" "}
-              <span className="italic text-clay">the simplest ones.</span>
+              <span className="italic text-clay-deep">the simplest ones.</span>
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="eyebrow mt-12 text-forest/70">
+            <p className="eyebrow mt-12 text-forest-deep">
               LOKAA · Your world, your comfort, your story.
             </p>
             <ButtonLink href="/collections" className="mt-12">
-              Explore the collections
+              Explore the collection
             </ButtonLink>
           </Reveal>
         </Container>

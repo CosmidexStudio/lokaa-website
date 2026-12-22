@@ -1,9 +1,11 @@
 /**
  * Brief opening reveal of the monogram on a forest panel, which then lifts
- * away. Pure CSS, so it never blocks rendering; it lives in the root layout
- * and therefore only plays on a full page load, not on client navigation.
- * Hidden entirely for reduced-motion users.
+ * away. Pure CSS, so it never blocks rendering. It plays once per visit: the
+ * script below runs in <head> before anything is painted and marks <html> when
+ * this browser tab has already seen it. Hidden for reduced-motion users.
  */
+export const curtainScript = `(function(){try{var s=sessionStorage;if(s.getItem("lokaa-seen"))document.documentElement.setAttribute("data-seen","");else s.setItem("lokaa-seen","1")}catch(e){}})()`;
+
 export function Curtain() {
   return (
     <div

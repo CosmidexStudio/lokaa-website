@@ -1,30 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { collections } from "@/content/collections";
+import { products, toneStyles } from "@/content/products";
 import { images } from "@/content/images";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
-import { InstagramIcon } from "@/components/brand/InstagramIcon";
-import { CollectionIndex } from "@/components/collections/CollectionIndex";
+import { ColourLinks } from "@/components/collections/Colours";
 import { EditorialImage } from "@/components/ui/EditorialImage";
+import { HowToOrder } from "@/components/ui/HowToOrder";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink, Container } from "@/components/ui/primitives";
+import { ButtonLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Collections",
+  title: "Collection",
   description:
-    "Explore LOKAA's collections of merino wool and knitwear: everyday essentials, timeless pieces and comfortable knits for every part of your day.",
+    "LOKAA's collection of 100% merino wool, machine-knitted tops, sweaters and cardigans. Order by message on Instagram, with delivery across Nepal.",
   path: "/collections",
-  image: images.creamCardigan,
+  image: images.aiStack,
 });
 
-export default function CollectionsPage() {
+export default function CollectionPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Collections"
+        eyebrow="The collection"
         title={
           <>
             Knits for every <span className="italic">part of your day.</span>
@@ -32,100 +31,64 @@ export default function CollectionsPage() {
         }
       >
         <p>
-          Each collection is a small, considered edit of merino wool and cozy
-          knitwear, made for comfort and elegance and for the way you actually
-          live.
+          Every piece is 100% merino wool and machine knitted. Choose one to see
+          it up close and order on Instagram.
         </p>
       </PageIntro>
 
-      <section aria-label="Index of collections" className="bg-ivory pb-24 md:pb-40">
-        <Container>
-          <CollectionIndex collections={collections} />
-        </Container>
-      </section>
-
-      <div className="bg-ivory pb-24 md:pb-40">
-        <Container className="space-y-28 md:space-y-44">
-          {collections.map((c, i) => {
-            const reversed = i % 2 === 1;
-            return (
-              <article
-                key={c.slug}
-                aria-labelledby={`collection-${c.slug}`}
-                className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8"
-              >
-                <Link
-                  href={`/collections/${c.slug}`}
-                  className={`group block lg:col-span-7 ${reversed ? "lg:order-2 lg:col-start-6" : ""}`}
-                  tabIndex={-1}
-                  aria-hidden="true"
+      {/* One photo per piece, each on its own colour */}
+      {products.map((p, i) => {
+        const tone = toneStyles[p.tone];
+        const reversed = i % 2 === 1;
+        return (
+          <article
+            key={p.slug}
+            aria-labelledby={`product-${p.slug}`}
+            className={`grain grid md:grid-cols-2 ${tone.bg} ${tone.text}`}
+          >
+            <Link
+              href={`/collections/${p.slug}`}
+              tabIndex={-1}
+              aria-hidden="true"
+              className={`group block ${reversed ? "md:order-2" : ""}`}
+            >
+              <EditorialImage
+                image={p.colourways[0].images[0]}
+                className="aspect-[4/5] md:aspect-auto md:h-full md:min-h-[56vw]"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                reveal={i > 0}
+                priority={i === 0}
+                quality={85}
+                hoverZoom
+              />
+            </Link>
+            <div className="flex flex-col justify-center px-5 py-14 md:px-10 md:py-16 lg:px-20">
+              <Reveal>
+                <h2
+                  id={`product-${p.slug}`}
+                  className="font-serif text-[clamp(3.25rem,6.6vw,7.5rem)] font-light leading-[0.88] tracking-[-0.015em]"
                 >
-                  <EditorialImage
-                    image={c.cover}
-                    className={`aspect-[4/5] md:aspect-[5/6] ${i % 2 === 0 ? "arch" : ""}`}
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                    parallax={5}
-                    hoverZoom
-                  />
-                </Link>
-
-                <div
-                  className={`lg:col-span-4 ${
-                    reversed ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"
-                  }`}
+                  <Link href={`/collections/${p.slug}`} className="transition-opacity hover:opacity-75">
+                    {p.name.split(" ").slice(0, -1).join(" ")}{" "}
+                    <span className={`italic ${tone.accent}`}>{p.name.split(" ").at(-1)}</span>
+                  </Link>
+                </h2>
+                <p className="mt-7 max-w-md text-lg leading-relaxed">{p.tagline}</p>
+                <ColourLinks product={p} className="mt-6" />
+                <ButtonLink
+                  href={`/collections/${p.slug}`}
+                  tone={tone.dark ? "ivory" : "forest"}
+                  className="mt-8"
                 >
-                  <div className="mb-12 hidden w-2/3 lg:block">
-                    <EditorialImage
-                      image={c.secondary}
-                      className={`aspect-[3/4] ${i % 2 === 1 ? "arch" : ""}`}
-                      sizes="20vw"
-                    />
-                  </div>
-                  <Reveal>
-                    <h2
-                      id={`collection-${c.slug}`}
-                      className="font-serif text-[clamp(2.75rem,5.5vw,5.75rem)] font-light leading-[0.95] text-forest"
-                    >
-                      <Link
-                        href={`/collections/${c.slug}`}
-                        className="transition-opacity hover:opacity-70"
-                      >
-                        {c.title}
-                      </Link>
-                    </h2>
-                    <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal/80">
-                      {c.summary}
-                    </p>
-                    <ButtonLink href={`/collections/${c.slug}`} className="mt-10">
-                      View collection
-                    </ButtonLink>
-                  </Reveal>
-                </div>
-              </article>
-            );
-          })}
-        </Container>
-      </div>
+                  See the {p.name}
+                </ButtonLink>
+              </Reveal>
+            </div>
+          </article>
+        );
+      })}
 
-      <section className="grain bg-clay-deep py-24 text-ivory md:py-32">
-        <Container className="grid items-end gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <p className="eyebrow text-ivory/60">Ordering</p>
-            <h2 className="mt-8 font-serif text-headline font-light">
-              Looking for something <span className="italic">in particular?</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="leading-relaxed text-ivory/75">
-              Ask us about sizes, colours and availability. We take orders by
-              direct message on Instagram and deliver across Nepal.
-            </p>
-            <ButtonLink href={site.instagram.url} external tone="ivory" className="mt-8">
-              <InstagramIcon /> Message {site.instagram.handle}
-            </ButtonLink>
-          </Reveal>
-        </Container>
-      </section>
+      <HowToOrder />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { collections } from "@/content/collections";
+import { products } from "@/content/products";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,10 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
-  const collectionPages = collections.map((c) => ({
-    url: `${site.url}/collections/${c.slug}`,
+  const productPages = products.map((p) => ({
+    url: `${site.url}/collections/${p.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...pages, ...collectionPages];
+  return [...pages, ...productPages];
 }

@@ -12,7 +12,7 @@ import { getLenis } from "@/lib/lenis";
 
 /** Routes whose first section is dark (ivory header text at the top). */
 const hasDarkOpening = (pathname: string | null) =>
-  !!pathname && (/^\/collections\/[^/]+/.test(pathname) || pathname === "/merino");
+  pathname === "/merino";
 
 export function Header({ pathname }: { pathname?: string | null }) {
   if (pathname !== undefined) return <HeaderView pathname={pathname} />;
@@ -46,10 +46,14 @@ function HeaderView({ pathname }: { pathname: string | null }) {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     getLenis()?.stop();
+    // Keep keyboard and screen-reader users inside the menu.
+    const behind = document.querySelectorAll<HTMLElement>("#main, body > footer");
+    behind.forEach((el) => (el.inert = true));
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       getLenis()?.start();
+      behind.forEach((el) => (el.inert = false));
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -81,7 +85,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
       >
         <div className="mx-auto grid h-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-10">
           {/* Left */}
-          <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
             {left.map((item) => (
               <Link
                 key={item.href}
@@ -95,7 +99,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
           </nav>
           <button
             type="button"
-            className="eyebrow -ml-2 flex items-center gap-3 p-2 md:hidden"
+            className="eyebrow -ml-2 flex min-h-11 items-center gap-3 p-2 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -143,7 +147,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
 
           {/* Right */}
           <div className="flex items-center justify-end gap-9">
-            <nav aria-label="Secondary" className="hidden items-center gap-9 md:flex">
+            <nav aria-label="Secondary" className="hidden items-center gap-9 lg:flex">
               {right.map((item) => (
                 <Link
                   key={item.href}
@@ -160,7 +164,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LOKAA on Instagram (opens in a new tab)"
-              className="-mr-2 p-2 transition-opacity hover:opacity-60"
+              className="-mr-3 flex size-11 items-center justify-center transition-opacity hover:opacity-60"
             >
               <InstagramIcon className="size-[18px]" />
             </a>
@@ -188,7 +192,7 @@ function MobileMenu({
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-forest-deep px-6 pb-10 pt-28 text-ivory md:hidden"
+      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-forest-deep px-6 pb-10 pt-28 text-ivory lg:hidden"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -232,12 +236,12 @@ function MobileMenu({
             {site.location.city}, {site.location.country}
           </p>
           <a
-            href={site.instagram.url}
+            href={site.instagramDm}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-ivory"
+            className="flex min-h-11 items-center gap-2 text-ivory"
           >
-            <InstagramIcon /> {site.instagram.handle}
+            <InstagramIcon /> Message us
           </a>
         </div>
       </motion.div>

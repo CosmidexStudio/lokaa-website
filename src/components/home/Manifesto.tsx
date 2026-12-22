@@ -49,7 +49,7 @@ export function Manifesto({
       </div>
 
       <Container className="relative">
-        <SectionLabel className="text-ivory/60">
+        <SectionLabel className="text-ivory/75">
           <span id={`${id}-label`}>{label}</span>
         </SectionLabel>
 
@@ -65,7 +65,7 @@ export function Manifesto({
         </p>
 
         {footnote && (
-          <div className="mt-16 grid gap-8 border-t border-ivory/15 pt-8 text-ivory/70 md:grid-cols-12">
+          <div className="mt-16 grid gap-8 border-t border-ivory/15 pt-8 text-ivory/80 md:grid-cols-12">
             <div className="md:col-span-5 md:col-start-8">{footnote}</div>
           </div>
         )}

@@ -107,7 +107,7 @@ html.lenis body {
   }
 }
 
-/* Opening curtain, shown once per full page load */
+/* Opening curtain, shown once per visit (see components/brand/Curtain.tsx) */
 @keyframes curtain-lift {
   0%, 55% {
     transform: translate3d(0, 0, 0);
@@ -134,23 +134,27 @@ html.lenis body {
 }
 
 @utility curtain {
-  animation: curtain-lift 1.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: curtain-lift 1.1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 
   @media (prefers-reduced-motion: reduce) {
     display: none;
   }
 }
 
+html[data-seen] .curtain {
+  display: none;
+}
+
 @utility curtain-mark {
-  animation: curtain-mark 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: curtain-mark 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Small uppercase label used above headings */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 

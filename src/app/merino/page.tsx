@@ -4,8 +4,6 @@ import { images } from "@/content/images";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
-import { RotatingBadge } from "@/components/brand/RotatingBadge";
-import { Manifesto } from "@/components/home/Manifesto";
 import { CareSymbols } from "@/components/merino/CareSymbols";
 import { FibreScale } from "@/components/merino/FibreScale";
 import { EditorialImage } from "@/components/ui/EditorialImage";
@@ -15,14 +13,15 @@ import { ArrowLink, ButtonLink, Container, SectionLabel } from "@/components/ui/
 export const metadata: Metadata = pageMetadata({
   title: "Merino Wool Guide & Care",
   description:
-    "What merino wool is, why it feels softer than ordinary wool, how it compares with acrylic, and how to wash, dry and store your merino knitwear so it lasts.",
+    "LOKAA's knits are 100% merino wool. Why merino feels softer than ordinary wool, how it compares with acrylic, and how to wash, dry and store it so it lasts.",
   path: "/merino",
   image: images.sheepMist,
 });
 
 /* ------------------------------------------------------------------ */
-/* Content. General facts about the fibre; nothing here describes a    */
-/* specific LOKAA garment's composition or origin.                     */
+/* Content. General facts about the fibre, plus what LOKAA confirmed:  */
+/* its knits are 100% merino wool and machine knitted. Nothing here     */
+/* says where the wool comes from, as that is not confirmed.            */
 /* ------------------------------------------------------------------ */
 
 const qualities = [
@@ -42,14 +41,6 @@ const qualities = [
     title: "Stays fresh for longer",
     body: "Merino resists the build-up of odour, so it usually needs a good airing rather than a wash after each wear. Less washing also means a longer life.",
   },
-  {
-    title: "Keeps its shape",
-    body: "Wool fibres are naturally elastic. They stretch as you move and spring back, so a well-cared-for knit holds its shape for years.",
-  },
-  {
-    title: "A natural fibre",
-    body: "Merino grows back every year on the sheep, and at the end of its long life wool is biodegradable, unlike synthetic yarns.",
-  },
 ];
 
 const comparison = {
@@ -61,7 +52,6 @@ const comparison = {
     { label: "Odour", values: ["Resists it", "Resists it", "Holds on to it"] },
     { label: "Over time", values: ["Lasts for years with care", "Durable", "Pills and loses shape sooner"] },
     { label: "Made from", values: ["Natural, renewable", "Natural, renewable", "Synthetic, from petroleum"] },
-    { label: "Price", values: ["Higher", "Moderate", "Lowest"] },
   ],
 };
 
@@ -82,7 +72,7 @@ const care = [
       "Press out the water, then roll the knit in a dry towel to soak up the rest.",
       "Reshape it gently and lay it flat to dry, in the shade.",
       "Keep it out of strong sun and away from heaters, which can shrink or fade it.",
-      "Never tumble dry, and never hang a wet knit; the weight will stretch it.",
+      "Never tumble dry; the heat and tumbling can shrink it.",
     ],
   },
   {
@@ -96,7 +86,7 @@ const care = [
   {
     title: "Storing",
     steps: [
-      "Fold your knits. Hangers pull at the shoulders and stretch them out.",
+      "Fold your knits and keep them in a drawer or on a shelf.",
       "Store them clean; moths are drawn to wool that has been worn.",
       "Cedar or dried lavender in the drawer helps keep moths away.",
       "During the monsoon, keep knits somewhere dry and airy, and air them now and then.",
@@ -116,10 +106,6 @@ const faqs = [
   {
     q: "Is merino itchy?",
     a: "For most people, no. Itch comes from thick, stiff fibres poking the skin; merino's fibres are fine enough to bend instead. If you have found wool itchy before, it was most likely a coarser wool.",
-  },
-  {
-    q: "Why does merino cost more than acrylic?",
-    a: "Merino is a natural fibre that takes care and time to grow and spin, while acrylic is a low-cost synthetic. The difference shows over time: merino breathes better, stays fresh longer and, cared for well, lasts for many seasons.",
   },
   {
     q: "Will it shrink?",
@@ -162,9 +148,9 @@ export default function MerinoPage() {
             >
               <p className="font-serif text-2xl">
                 <span className="italic">Merino</span>{" "}
-                <span className="text-base text-ivory/55">(n.)</span>
+                <span className="text-base text-ivory/75">(n.)</span>
               </p>
-              <p className="mt-2 leading-relaxed text-ivory/70">
+              <p className="mt-2 leading-relaxed text-ivory/80">
                 A breed of sheep, and the exceptionally fine, soft wool it grows.
               </p>
             </div>
@@ -180,14 +166,6 @@ export default function MerinoPage() {
               priority
               quality={85}
             />
-            <div className="absolute -left-6 top-10 hidden md:block lg:-left-16">
-              <RotatingBadge
-                id="merino-badge"
-                tone="ivory"
-                text="Soft · Warm · Breathable · Natural · "
-                className="size-32 bg-moss-deep lg:size-40"
-              />
-            </div>
           </div>
         </Container>
 
@@ -201,61 +179,50 @@ export default function MerinoPage() {
         </h1>
       </header>
 
-      {/* Where it begins */}
-      <section aria-labelledby="origin-title" className="overflow-hidden bg-ivory py-24 md:py-40">
-        <Container className="grid gap-y-14 md:grid-cols-12 md:gap-x-8">
-          <figure className="md:col-span-5">
+      {/* LOKAA's own knits */}
+      <section aria-labelledby="ours-title" className="bg-ivory py-20 md:py-28">
+        <Container className="grid gap-10 md:grid-cols-12 md:items-center md:gap-8">
+          <div className="grid grid-cols-2 gap-3 md:col-span-6 md:gap-5">
             <EditorialImage
-              image={images.sheep}
-              className="arch aspect-[3/4]"
-              sizes="(min-width: 768px) 40vw, 100vw"
-              parallax={6}
+              image={images.wrapTopMustardBackTie}
+              className="aspect-[4/5]"
+              sizes="(min-width: 768px) 25vw, 50vw"
             />
-            <figcaption className="eyebrow mt-4 text-muted">Where it begins</figcaption>
-          </figure>
-
-          <div className="md:col-span-6 md:col-start-7 md:pt-16">
+            <EditorialImage
+              image={images.cardiganOliveFront}
+              className="aspect-[4/5]"
+              sizes="(min-width: 768px) 25vw, 50vw"
+            />
+          </div>
+          <div className="md:col-span-5 md:col-start-8">
             <Reveal>
-              <SectionLabel className="text-forest">The origin</SectionLabel>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 id="origin-title" className="mt-8 font-serif text-headline font-light text-forest">
-                A sheep known for <span className="italic text-clay">its fleece.</span>
+              <h2 id="ours-title" className="font-serif text-headline font-light text-forest">
+                Our knits are <span className="italic text-clay">100% merino.</span>
               </h2>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div className="mt-8 max-w-lg space-y-5 text-lg leading-relaxed text-charcoal/80">
+              <div className="mt-7 max-w-lg space-y-4 text-lg leading-relaxed text-charcoal/85">
                 <p>
-                  Merino is a breed of sheep first raised in Spain centuries ago,
-                  and prized ever since for growing some of the finest wool there
-                  is.
+                  Every LOKAA piece is merino wool from cuff to collar, with no
+                  acrylic or other fibres mixed in.
                 </p>
                 <p>
-                  Each year the sheep are shorn and their fleece grows back. The
-                  wool is cleaned, spun into yarn and knitted into pieces that feel
-                  nothing like the scratchy jumpers many of us remember.
+                  They are machine knitted, which keeps the stitches even and the
+                  finish smooth.
                 </p>
               </div>
+              <ButtonLink href="/collections" className="mt-9">
+                See the collection
+              </ButtonLink>
             </Reveal>
-
-            <div className="mt-14 flex items-end gap-6">
-              <EditorialImage
-                image={images.rawWool}
-                className="aspect-square w-36 shrink-0 rounded-full md:w-48"
-                sizes="12rem"
-              />
-              <p className="eyebrow max-w-[14rem] pb-4 text-muted">Raw wool, before it is spun into yarn</p>
-            </div>
           </div>
         </Container>
       </section>
 
       {/* Fineness */}
-      <section aria-labelledby="fine-title" className="grain relative overflow-hidden bg-forest-deep py-24 text-ivory md:py-36">
+      <section aria-labelledby="fine-title" className="grain relative overflow-hidden bg-forest-deep py-20 text-ivory md:py-28">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Reveal>
-              <SectionLabel className="text-ivory/60">Why it feels different</SectionLabel>
+              <SectionLabel className="text-ivory/75">Why it feels different</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 id="fine-title" className="mt-8 font-serif text-headline font-light">
@@ -270,14 +237,6 @@ export default function MerinoPage() {
                 lightness, the drape.
               </p>
             </Reveal>
-            <div className="mt-14 hidden items-end gap-5 lg:flex">
-              <EditorialImage
-                image={images.creamSage}
-                className="aspect-square w-40 shrink-0 rounded-full ring-1 ring-ivory/20"
-                sizes="10rem"
-              />
-              <p className="eyebrow pb-3 text-ivory/50">Up close</p>
-            </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6 lg:pt-6">
             <FibreScale />
@@ -286,7 +245,7 @@ export default function MerinoPage() {
       </section>
 
       {/* Qualities */}
-      <section aria-labelledby="qualities-title" className="bg-ivory py-24 md:py-36">
+      <section aria-labelledby="qualities-title" className="bg-ivory py-20 md:py-28">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
@@ -300,18 +259,11 @@ export default function MerinoPage() {
               </Reveal>
               <div className="relative mt-12 w-4/5 md:w-3/5 lg:w-4/5">
                 <EditorialImage
-                  image={images.cableStack}
-                  className="arch aspect-[3/4]"
+                  image={images.aiStack}
+                  className="aspect-[4/5]"
                   sizes="(min-width: 1024px) 30vw, 80vw"
                   parallax={5}
                 />
-                <div className="absolute -bottom-8 -right-10">
-                  <RotatingBadge
-                    id="qualities-badge"
-                    text="Light · Warm · Soft · Lasting · "
-                    className="size-28 bg-ivory md:size-32"
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -319,12 +271,12 @@ export default function MerinoPage() {
           <ul className="lg:col-span-6 lg:col-start-7">
             {qualities.map((q) => (
               <li key={q.title} className="group border-t border-forest/15 last:border-b">
-                <Reveal className="py-9 md:py-11">
+                <Reveal className="py-6 md:py-7">
                   <h3 className="flex items-baseline gap-4 font-serif text-[clamp(1.9rem,3vw,2.75rem)] font-light leading-tight text-forest transition-colors duration-500 group-hover:text-clay">
                     <span aria-hidden="true" className="text-base text-clay">✦</span>
                     <span className="group-hover:italic">{q.title}</span>
                   </h3>
-                  <p className="mt-4 max-w-lg pl-8 leading-relaxed text-charcoal/75">{q.body}</p>
+                  <p className="mt-4 max-w-lg pl-8 leading-relaxed text-charcoal/85">{q.body}</p>
                 </Reveal>
               </li>
             ))}
@@ -332,14 +284,8 @@ export default function MerinoPage() {
         </Container>
       </section>
 
-      <Manifesto
-        id="merino-summary"
-        label="In short"
-        text="Fine enough to feel *soft against the skin,* warm enough for *Kathmandu winters,* and light enough to *wear every day.*"
-      />
-
       {/* Comparison */}
-      <section aria-labelledby="compare-title" className="grain bg-sand py-24 md:py-36">
+      <section aria-labelledby="compare-title" className="grain bg-sand py-20 md:py-28">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -353,9 +299,9 @@ export default function MerinoPage() {
               </Reveal>
             </div>
             <Reveal delay={0.2} className="self-end lg:col-span-4 lg:col-start-9">
-              <p className="leading-relaxed text-charcoal/75">
-                Many low-cost sweaters are acrylic, a synthetic yarn. Here is how
-                the three compare in everyday wear.
+              <p className="leading-relaxed text-charcoal/85">
+                Many sweaters are acrylic, a synthetic yarn. Here is how the three
+                compare in everyday wear.
               </p>
             </Reveal>
           </div>
@@ -364,7 +310,7 @@ export default function MerinoPage() {
           <dl className="mt-12 md:hidden">
             {comparison.rows.map((r) => (
               <div key={r.label} className="border-t border-forest/20 py-6">
-                <dt className="eyebrow text-forest/70">{r.label}</dt>
+                <dt className="eyebrow text-forest/85">{r.label}</dt>
                 <dd className="mt-4 space-y-2">
                   {r.values.map((v, i) => (
                     <p
@@ -408,7 +354,7 @@ export default function MerinoPage() {
               <tbody>
                 {comparison.rows.map((r) => (
                   <tr key={r.label} className="border-b border-forest/15">
-                    <th scope="row" className="eyebrow py-5 pr-4 font-normal text-forest/70">
+                    <th scope="row" className="eyebrow py-5 pr-4 font-normal text-forest/85">
                       {r.label}
                     </th>
                     {r.values.map((v, i) => (
@@ -430,12 +376,12 @@ export default function MerinoPage() {
       </section>
 
       {/* Care at a glance */}
-      <section aria-labelledby="glance-title" className="grain relative overflow-hidden bg-clay-deep py-24 text-ivory md:py-32">
+      <section id="care" aria-labelledby="glance-title" className="scroll-mt-16 grain relative overflow-hidden bg-clay-deep py-20 text-ivory md:py-28">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <Reveal>
-                <SectionLabel className="text-ivory/60">Care at a glance</SectionLabel>
+                <SectionLabel className="text-ivory/75">Care at a glance</SectionLabel>
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 id="glance-title" className="mt-8 font-serif text-headline font-light">
@@ -457,79 +403,47 @@ export default function MerinoPage() {
       </section>
 
       {/* Care guide, in detail */}
-      <section aria-labelledby="care-title" className="bg-ivory py-24 md:py-36">
-        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+      <section aria-labelledby="care-title" className="bg-ivory py-20 md:py-28">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <Reveal>
-                <SectionLabel className="text-forest">Care guide</SectionLabel>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 id="care-title" className="mt-8 font-serif text-headline font-light text-forest">
-                  Caring for <span className="italic text-clay">your merino.</span>
-                </h2>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p className="mt-8 max-w-sm leading-relaxed text-charcoal/75">
-                  The short version: wash cool, dry flat, fold, and air it out
-                  between wears. Here it is step by step.
-                </p>
-              </Reveal>
-              <div className="mt-12 hidden w-2/3 lg:block">
-                <EditorialImage image={images.rustTexture} className="arch aspect-[3/4]" sizes="22vw" parallax={5} />
-              </div>
-            </div>
+            <h2 id="care-title" className="font-serif text-headline font-light text-forest">
+              Step <span className="italic text-clay">by step.</span>
+            </h2>
+            <p className="mt-6 max-w-sm leading-relaxed text-charcoal/85">
+              The short version: wash cool, dry flat, fold, and air it out
+              between wears.
+            </p>
           </div>
-
           <div className="lg:col-span-7 lg:col-start-6">
-            {care.map((c) => (
-              <Reveal key={c.title}>
-                <section
-                  aria-labelledby={`care-${c.title}`}
-                  className="border-t border-forest/15 py-10 md:grid md:grid-cols-[11rem_1fr] md:gap-8 md:py-12"
-                >
-                  <h3 id={`care-${c.title}`} className="font-serif text-3xl font-light text-forest">
-                    {c.title}
-                  </h3>
-                  <ul className="mt-6 space-y-4 md:mt-1">
-                    {c.steps.map((s) => (
-                      <li key={s} className="flex gap-4 leading-relaxed text-charcoal/80">
-                        <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-clay" />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </Reveal>
+            {care.map((c, i) => (
+              <details key={c.title} open={i === 0} className="group border-t border-forest/20 last:border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-3xl font-light text-forest transition-colors hover:text-clay [&::-webkit-details-marker]:hidden">
+                  <h3 className="group-open:italic">{c.title}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="relative size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-clay after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-clay after:transition-transform after:duration-300 group-open:after:scale-y-0"
+                  />
+                </summary>
+                <ul className="space-y-3.5 pb-8">
+                  {c.steps.map((s) => (
+                    <li key={s} className="flex gap-4 leading-relaxed text-charcoal/85">
+                      <span aria-hidden="true" className="mt-[0.8em] h-px w-4 shrink-0 bg-clay" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Full-bleed reminder */}
-      <section aria-label="Care in short" className="relative">
-        <EditorialImage
-          image={images.stackShadow}
-          className="h-[75svh] min-h-[28rem] w-full"
-          sizes="100vw"
-          parallax={8}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
-        <Container className="absolute inset-x-0 bottom-0 pb-14 text-ivory md:pb-20">
-          <Reveal>
-            <p className="max-w-4xl font-serif text-[clamp(2.5rem,6.4vw,6.5rem)] font-light leading-[0.95]">
-              Wash less. Air more. <span className="italic text-butter">Fold, don&apos;t hang.</span>
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
       {/* FAQ */}
-      <section aria-labelledby="faq-title" className="grain bg-moss-deep py-24 text-ivory md:py-36">
+      <section aria-labelledby="faq-title" className="grain bg-moss-deep py-20 text-ivory md:py-28">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Reveal>
-              <SectionLabel className="text-ivory/60">Good questions</SectionLabel>
+              <SectionLabel className="text-ivory/75">Good questions</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 id="faq-title" className="mt-8 font-serif text-headline font-light">
@@ -555,12 +469,12 @@ export default function MerinoPage() {
       </section>
 
       {/* Ask us */}
-      <section className="overflow-hidden bg-ivory py-24 md:py-32">
+      <section className="overflow-hidden bg-ivory py-20 md:py-28">
         <Container className="grid items-center gap-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <EditorialImage
-              image={images.heldStack}
-              className="arch aspect-[3/4]"
+              image={images.wrapTopRedCoffee}
+              className="aspect-[4/5]"
               sizes="(min-width: 768px) 30vw, 100vw"
               parallax={5}
             />
@@ -572,8 +486,8 @@ export default function MerinoPage() {
               </h2>
             </Reveal>
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-charcoal/75">
-                Ask us anything, from fit to fabric to care. We reply to every
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-charcoal/85">
+                Ask us anything, from price and size to care. We reply to every
                 message on Instagram.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -581,7 +495,7 @@ export default function MerinoPage() {
                   <InstagramIcon /> Message us
                 </ButtonLink>
                 <ArrowLink href="/collections" className="text-forest">
-                  See the collections
+                  See the collection
                 </ArrowLink>
               </div>
             </Reveal>
