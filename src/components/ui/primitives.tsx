@@ -66,21 +66,6 @@ export function ButtonLink({
   );
 }
 
-/** Small uppercase label that introduces a section. */
-export function SectionLabel({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <p className={`eyebrow flex items-center gap-3 ${className}`}>
-      <span>{children}</span>
-    </p>
-  );
-}
-
 export function Container({
   children,
   className = "",

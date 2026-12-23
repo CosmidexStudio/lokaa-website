@@ -7,15 +7,14 @@ import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { CareSymbols } from "@/components/merino/CareSymbols";
 import { FibreScale } from "@/components/merino/FibreScale";
 import { EditorialImage } from "@/components/ui/EditorialImage";
-import { Reveal } from "@/components/ui/Reveal";
-import { ArrowLink, ButtonLink, Container, SectionLabel } from "@/components/ui/primitives";
+import { ArrowLink, ButtonLink, Container } from "@/components/ui/primitives";
 
 export const metadata: Metadata = pageMetadata({
   title: "Merino Wool Guide & Care",
   description:
     "LOKAA's knits are 100% merino wool. Why merino feels softer than ordinary wool, how it compares with acrylic, and how to wash, dry and store it so it lasts.",
   path: "/merino",
-  image: images.sheepMist,
+  image: images.cardiganOliveFront,
 });
 
 /* ------------------------------------------------------------------ */
@@ -27,33 +26,21 @@ export const metadata: Metadata = pageMetadata({
 const qualities = [
   {
     title: "Soft, not scratchy",
-    body: "Coarse fibres are stiff, so their ends prickle when they press against skin. Merino's fine fibres simply bend away, which is why it feels smooth rather than itchy.",
+    body: "Coarse fibres prickle against the skin. Merino's fine ones simply bend away.",
   },
   {
     title: "Warm without the bulk",
-    body: "Each fibre has a natural wave, or crimp. Millions of tiny bends trap pockets of air, holding warmth in a knit that stays light.",
+    body: "Each fibre has a natural wave that traps pockets of air, so a light knit stays warm.",
   },
   {
     title: "Breathes with you",
-    body: "Wool draws moisture vapour away from the skin before it turns into dampness, so you stay comfortable walking in from a cold morning to a warm room.",
+    body: "It draws moisture away from the skin, from a cold morning to a warm room.",
   },
   {
     title: "Stays fresh for longer",
-    body: "Merino resists the build-up of odour, so it usually needs a good airing rather than a wash after each wear. Less washing also means a longer life.",
+    body: "Merino resists odour. It usually needs a good airing rather than a wash.",
   },
 ];
-
-const comparison = {
-  columns: ["Merino wool", "Ordinary wool", "Acrylic"],
-  rows: [
-    { label: "On the skin", values: ["Soft and smooth", "Can feel itchy", "Soft at first"] },
-    { label: "Warmth", values: ["Warm and light", "Very warm, heavier", "Warm, can feel clammy"] },
-    { label: "Breathability", values: ["Excellent", "Good", "Poor; traps sweat"] },
-    { label: "Odour", values: ["Resists it", "Resists it", "Holds on to it"] },
-    { label: "Over time", values: ["Lasts for years with care", "Durable", "Pills and loses shape sooner"] },
-    { label: "Made from", values: ["Natural, renewable", "Natural, renewable", "Synthetic, from petroleum"] },
-  ],
-};
 
 const care = [
   {
@@ -104,6 +91,10 @@ const care = [
 
 const faqs = [
   {
+    q: "How is it different from acrylic?",
+    a: "Acrylic is a synthetic yarn. It can feel soft at first, but it traps sweat, holds on to odour, and pills and loses its shape sooner. Merino breathes, resists odour and lasts for years with care.",
+  },
+  {
     q: "Is merino itchy?",
     a: "For most people, no. Itch comes from thick, stiff fibres poking the skin; merino's fibres are fine enough to bend instead. If you have found wool itchy before, it was most likely a coarser wool.",
   },
@@ -123,382 +114,164 @@ const faqs = [
 
 /* ------------------------------------------------------------------ */
 
+/** Opens and closes: a question, or one part of the care guide. */
+function Fold({
+  title,
+  children,
+  open,
+  mark,
+}: {
+  title: string;
+  children: React.ReactNode;
+  open?: boolean;
+  /** Colour of the plus sign. */
+  mark: string;
+}) {
+  return (
+    <details open={open} className="group border-t border-current/20 last:border-b">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+        <h3 className="font-serif text-2xl font-light leading-tight md:text-3xl">{title}</h3>
+        <span
+          aria-hidden="true"
+          className={`relative size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-current after:transition-transform after:duration-300 group-open:after:scale-y-0 ${mark}`}
+        />
+      </summary>
+      <div className="max-w-2xl pb-8 leading-relaxed">{children}</div>
+    </details>
+  );
+}
+
 export default function MerinoPage() {
   return (
     <>
-      {/* Opening: the word, set huge */}
-      <header className="grain relative overflow-hidden bg-moss-deep pt-32 text-ivory md:pt-40">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6 lg:pt-10">
-            <p className="eyebrow animate-fade-in text-butter" style={{ ["--delay" as string]: "100ms" }}>
-              The fibre, explained
-            </p>
-            <p
-              className="mt-8 max-w-xl animate-fade-in font-serif text-[clamp(1.9rem,3.4vw,3.25rem)] font-light leading-[1.08]"
-              style={{ ["--delay" as string]: "250ms" }}
-            >
-              What it is, why it feels so soft, and how to{" "}
-              <span className="italic text-butter">keep it that way.</span>
-            </p>
+      {/* Opening: the stitches, up close, with the word laid across them */}
+      <header className="relative isolate overflow-hidden bg-moss-deep text-ivory">
+        <div className="absolute inset-x-0 top-0 -z-[1] h-[62svh] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[60vw]">
+          <EditorialImage
+            image={images.cardiganOliveButton}
+            className="h-full bg-moss-deep!"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            reveal={false}
+            priority
+            quality={85}
+          />
+          {/* Keeps the menu readable, and settles the photo into the page colour */}
+          <div className="absolute inset-0 bg-linear-to-b from-moss-deep/80 via-transparent via-35% to-moss-deep lg:to-transparent" />
+          <div className="absolute inset-y-0 left-0 hidden w-1/3 bg-linear-to-r from-moss-deep to-transparent lg:block" />
+        </div>
 
-            {/* Dictionary entry */}
-            <div
-              className="mt-12 max-w-md animate-fade-in border-t border-ivory/20 pt-6"
-              style={{ ["--delay" as string]: "450ms" }}
-            >
-              <p className="font-serif text-2xl">
-                <span className="italic">Merino</span>{" "}
-                <span className="text-base text-ivory/75">(n.)</span>
-              </p>
-              <p className="mt-2 leading-relaxed text-ivory/80">
-                A breed of sheep, and the exceptionally fine, soft wool it grows.
-              </p>
-            </div>
+        <Container className="flex flex-col pb-20 pt-[40svh] lg:min-h-svh lg:justify-between lg:pb-10 lg:pt-44">
+          <div className="order-2 mt-10 max-w-md lg:order-1 lg:mt-0">
+            <p className="font-serif text-[clamp(1.9rem,2.9vw,2.9rem)] font-light leading-[1.1]">
+              The only wool in our knits, from cuff to collar. Nothing else is mixed in.
+            </p>
+            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+              <a href="#care" className="link-underline py-2">How to care for it</a>
+              <a href="#questions" className="link-underline py-2">Common questions</a>
+            </p>
           </div>
-
-          <div className="relative lg:col-span-5 lg:col-start-8">
-            <EditorialImage
-              image={images.sheepMist}
-              className="arch aspect-[4/5]"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              parallax={6}
-              reveal={false}
-              priority
-              quality={85}
-            />
-          </div>
+          <h1 className="order-1 animate-rise select-none font-serif text-[31vw] font-light italic leading-[0.78] tracking-[-0.04em] text-butter lg:order-2 lg:text-[min(29vw,66svh)]">
+            Merino
+          </h1>
         </Container>
-
-        {/* The word itself, rising out of the bottom edge */}
-        <h1
-          className="relative z-10 -mt-[6vw] animate-rise select-none px-3 font-serif text-[26vw] font-light italic leading-[0.78] tracking-[-0.04em] text-butter md:px-6"
-          style={{ ["--delay" as string]: "300ms" }}
-        >
-          Merino
-          <span className="sr-only">, explained</span>
-        </h1>
       </header>
 
-      {/* LOKAA's own knits */}
-      <section aria-labelledby="ours-title" className="bg-ivory py-20 md:py-28">
-        <Container className="grid gap-10 md:grid-cols-12 md:items-center md:gap-8">
-          <div className="grid grid-cols-2 gap-3 md:col-span-6 md:gap-5">
-            <EditorialImage
-              image={images.wrapTopMustardBackTie}
-              className="aspect-[4/5]"
-              sizes="(min-width: 768px) 25vw, 50vw"
-            />
-            <EditorialImage
-              image={images.cardiganOliveFront}
-              className="aspect-[4/5]"
-              sizes="(min-width: 768px) 25vw, 50vw"
-            />
-          </div>
-          <div className="md:col-span-5 md:col-start-8">
-            <Reveal>
-              <h2 id="ours-title" className="font-serif text-headline font-light text-forest">
-                Our knits are 100% merino.
-              </h2>
-              <div className="mt-7 max-w-lg space-y-4 text-lg leading-relaxed text-charcoal/85">
-                <p>
-                  Every LOKAA piece is merino wool from cuff to collar, with no
-                  acrylic or other fibres mixed in.
-                </p>
-                <p>
-                  They are machine knitted, which keeps the stitches even and the
-                  finish smooth.
-                </p>
-              </div>
-              <ButtonLink href="/collections" className="mt-9">
-                See the collection
-              </ButtonLink>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* Fineness */}
-      <section aria-labelledby="fine-title" className="grain relative overflow-hidden bg-forest-deep py-20 text-ivory md:py-28">
-        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <SectionLabel className="text-ivory/75">Why it feels different</SectionLabel>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 id="fine-title" className="mt-8 font-serif text-headline font-light">
-                It all comes down to <span className="italic text-butter">fineness.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <p className="mt-8 max-w-md leading-relaxed text-ivory/75">
-                Wool is measured by the thickness of a single fibre. Merino&apos;s
-                fibres are far finer than ordinary wool, and that one difference
-                is behind most of what makes it special: the softness, the
-                lightness, the drape.
-              </p>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6 lg:pt-6">
-            <FibreScale />
-          </div>
-        </Container>
-      </section>
-
-      {/* Qualities */}
-      <section aria-labelledby="qualities-title" className="bg-ivory py-20 md:py-28">
-        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <Reveal>
-                <SectionLabel className="text-forest">What you&apos;ll notice</SectionLabel>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 id="qualities-title" className="mt-8 font-serif text-headline font-light text-forest">
-                  Comfort you can feel.
-                </h2>
-              </Reveal>
-              <div className="relative mt-12 w-4/5 md:w-3/5 lg:w-4/5">
-                <EditorialImage
-                  image={images.aiStack}
-                  className="aspect-[4/5]"
-                  sizes="(min-width: 1024px) 30vw, 80vw"
-                  parallax={5}
-                />
-              </div>
-            </div>
-          </div>
-
-          <ul className="lg:col-span-6 lg:col-start-7">
-            {qualities.map((q) => (
-              <li key={q.title} className="group border-t border-forest/15 last:border-b">
-                <Reveal className="py-6 md:py-7">
-                  <h3 className="flex items-baseline gap-4 font-serif text-[clamp(1.9rem,3vw,2.75rem)] font-light leading-tight text-forest transition-colors duration-500 group-hover:text-clay">
-                    <span aria-hidden="true" className="text-base text-clay">✦</span>
-                    <span className="group-hover:italic">{q.title}</span>
-                  </h3>
-                  <p className="mt-4 max-w-lg pl-8 leading-relaxed text-charcoal/85">{q.body}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Comparison */}
-      <section aria-labelledby="compare-title" className="grain bg-sand py-20 md:py-28">
+      {/* Why it feels the way it does */}
+      <section aria-labelledby="fine-title" className="bg-ivory py-20 text-forest md:py-32">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Reveal>
-                <SectionLabel className="text-forest">Side by side</SectionLabel>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 id="compare-title" className="mt-8 font-serif text-headline font-light text-forest">
-                  Merino, wool and acrylic.
-                </h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.2} className="self-end lg:col-span-4 lg:col-start-9">
-              <p className="leading-relaxed text-charcoal/85">
-                Many sweaters are acrylic, a synthetic yarn. Here is how the three
-                compare in everyday wear.
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <h2 id="fine-title" className="font-serif text-headline font-light">
+                It all comes down to fineness.
+              </h2>
+              <p className="mt-7 max-w-md text-lg leading-relaxed text-charcoal/85">
+                Merino&apos;s fibres are far finer than ordinary wool. That one
+                difference is behind most of what you&apos;ll notice when you wear it.
               </p>
-            </Reveal>
+            </div>
+            <div className="lg:col-span-7 lg:pt-3">
+              <FibreScale />
+            </div>
           </div>
-
-          {/* Phones: one block per quality, all three fibres stacked */}
-          <dl className="mt-12 md:hidden">
-            {comparison.rows.map((r) => (
-              <div key={r.label} className="border-t border-forest/20 py-6">
-                <dt className="eyebrow text-forest/85">{r.label}</dt>
-                <dd className="mt-4 space-y-2">
-                  {r.values.map((v, i) => (
-                    <p
-                      key={i}
-                      className={`flex items-baseline justify-between gap-4 px-4 py-2.5 ${
-                        i === 0 ? "bg-forest text-ivory" : "text-charcoal/80"
-                      }`}
-                    >
-                      <span className={`font-serif text-lg ${i === 0 ? "" : "text-forest"}`}>
-                        {comparison.columns[i]}
-                      </span>
-                      <span className="text-right text-sm">{v}</span>
-                    </p>
-                  ))}
-                </dd>
+          <dl className="mt-20 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-28 lg:grid-cols-4">
+            {qualities.map((q) => (
+              <div key={q.title}>
+                <dt className="font-serif text-3xl font-light leading-tight">{q.title}</dt>
+                <dd className="mt-3 max-w-xs leading-relaxed text-charcoal/85">{q.body}</dd>
               </div>
             ))}
           </dl>
-
-          <Reveal delay={0.1} className="mt-16 hidden md:block">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">How merino wool compares with ordinary wool and acrylic</caption>
-              <thead>
-                <tr className="border-b border-forest/25">
-                  <th scope="col" className="w-[22%] py-5 pr-4 align-bottom">
-                    <span className="sr-only">Quality</span>
-                  </th>
-                  {comparison.columns.map((c, i) => (
-                    <th
-                      key={c}
-                      scope="col"
-                      className={`px-5 py-6 align-bottom font-serif text-2xl font-light md:text-3xl ${
-                        i === 0 ? "bg-forest text-butter" : "text-forest"
-                      }`}
-                    >
-                      {i === 0 ? <span className="italic">{c}</span> : c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.rows.map((r) => (
-                  <tr key={r.label} className="border-b border-forest/15">
-                    <th scope="row" className="eyebrow py-5 pr-4 font-normal text-forest/85">
-                      {r.label}
-                    </th>
-                    {r.values.map((v, i) => (
-                      <td
-                        key={i}
-                        className={`px-5 py-5 leading-snug ${
-                          i === 0 ? "bg-forest text-ivory" : "text-charcoal/80"
-                        }`}
-                      >
-                        {v}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
         </Container>
       </section>
 
-      {/* Care at a glance */}
-      <section id="care" aria-labelledby="glance-title" className="scroll-mt-16 grain relative overflow-hidden bg-clay-deep py-20 text-ivory md:py-28">
+      {/* Care: the label symbols, then the detail for whoever wants it */}
+      <section
+        id="care"
+        aria-labelledby="care-title"
+        className="grain scroll-mt-16 bg-clay-deep pb-20 pt-20 text-ivory md:pb-64 md:pt-32"
+      >
         <Container>
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Reveal>
-                <SectionLabel className="text-ivory/75">Care at a glance</SectionLabel>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 id="glance-title" className="mt-8 font-serif text-headline font-light">
-                  A little gentleness goes a long way.
-                </h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.2} className="self-end lg:col-span-4 lg:col-start-9">
-              <p className="leading-relaxed text-ivory/75">
-                The symbols you&apos;ll often find on a wool care label. Always
-                follow the label on your own piece.
+          <h2 id="care-title" className="font-serif text-[clamp(3rem,8vw,8.5rem)] font-light leading-[0.9] tracking-[-0.02em]">
+            Wash cool, dry flat, fold.
+          </h2>
+          <div className="mt-14 grid gap-16 md:mt-20 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <CareSymbols />
+              <p className="mt-12 max-w-sm leading-relaxed text-ivory/85">
+                These are the symbols you&apos;ll often find on a wool care label.
+                Always follow the label on your own piece.
               </p>
-            </Reveal>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              {care.map((c, i) => (
+                <Fold key={c.title} title={c.title} open={i === 0} mark="text-butter">
+                  <ul className="list-disc space-y-3 pl-5 text-ivory/85 marker:text-butter">
+                    {c.steps.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </Fold>
+              ))}
+            </div>
           </div>
-          <Reveal delay={0.1} className="mt-16 border-t border-ivory/20 pt-14 md:mt-20">
-            <CareSymbols />
-          </Reveal>
         </Container>
       </section>
 
-      {/* Care guide, in detail */}
-      <section aria-labelledby="care-title" className="bg-ivory py-20 md:py-28">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <h2 id="care-title" className="font-serif text-headline font-light text-forest">
-              Step by step.
+      {/* Questions, ending with the way to ask your own */}
+      <section
+        id="questions"
+        aria-labelledby="faq-title"
+        className="relative scroll-mt-16 bg-ivory pb-40 pt-20 text-forest md:pb-52 md:pt-28"
+      >
+        <Container className="grid gap-14 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-7 lg:col-span-6">
+            <h2 id="faq-title" className="font-serif text-headline font-light">
+              Things people often ask.
             </h2>
-            <p className="mt-6 max-w-sm leading-relaxed text-charcoal/85">
-              The short version: wash cool, dry flat, fold, and air it out
-              between wears.
+            <div className="mt-10">
+              {faqs.map((f) => (
+                <Fold key={f.q} title={f.q} mark="text-clay">
+                  <p className="text-charcoal/85">{f.a}</p>
+                </Fold>
+              ))}
+            </div>
+            <p className="mt-12 max-w-md text-lg leading-relaxed text-charcoal/85">
+              Something else? Ask us on Instagram, from price and size to care.
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <ButtonLink href={site.instagramDm} external>
+                <InstagramIcon /> Message us
+                <span className="sr-only">(opens Instagram in a new tab)</span>
+              </ButtonLink>
+              <ArrowLink href="/collections">See the collection</ArrowLink>
+            </div>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            {care.map((c, i) => (
-              <details key={c.title} open={i === 0} className="group border-t border-forest/20 last:border-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-3xl font-light text-forest transition-colors hover:text-clay [&::-webkit-details-marker]:hidden">
-                  <h3 className="group-open:italic">{c.title}</h3>
-                  <span
-                    aria-hidden="true"
-                    className="relative size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-clay after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-clay after:transition-transform after:duration-300 group-open:after:scale-y-0"
-                  />
-                </summary>
-                <ul className="space-y-3.5 pb-8">
-                  {c.steps.map((s) => (
-                    <li key={s} className="flex gap-4 leading-relaxed text-charcoal/85">
-                      <span aria-hidden="true" className="mt-[0.8em] h-px w-4 shrink-0 bg-clay" />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* FAQ */}
-      <section aria-labelledby="faq-title" className="grain bg-moss-deep py-20 text-ivory md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <SectionLabel className="text-ivory/75">Good questions</SectionLabel>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 id="faq-title" className="mt-8 font-serif text-headline font-light">
-                Things people often ask.
-              </h2>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            {faqs.map((f) => (
-              <details key={f.q} className="group border-t border-ivory/20 last:border-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 font-serif text-2xl font-light transition-colors hover:text-butter md:text-3xl [&::-webkit-details-marker]:hidden">
-                  <span className="group-open:italic">{f.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="relative size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-butter after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-butter after:transition-transform after:duration-300 group-open:after:scale-y-0"
-                  />
-                </summary>
-                <p className="max-w-2xl pb-8 leading-relaxed text-ivory/75">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Ask us */}
-      <section className="overflow-hidden bg-ivory pb-40 pt-20 md:pb-52 md:pt-28">
-        <Container className="grid items-center gap-14 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-4">
+          <div className="hidden md:col-span-5 md:block lg:col-start-8">
             <EditorialImage
               image={images.wrapTopRedCoffee}
-              className="aspect-[4/5]"
-              sizes="(min-width: 768px) 30vw, 100vw"
-              parallax={5}
+              className="aspect-[4/5] md:-mt-64"
+              sizes="40vw"
             />
-          </div>
-          <div className="md:col-span-7 md:col-start-6">
-            <Reveal>
-              <h2 className="font-serif text-[clamp(3rem,7vw,7.5rem)] font-light leading-[0.9] text-forest">
-                A question about a piece?
-              </h2>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-charcoal/85">
-                Ask us anything, from price and size to care. We reply to every
-                message on Instagram.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <ButtonLink href={site.instagramDm} external>
-                  <InstagramIcon /> Message us
-                </ButtonLink>
-                <ArrowLink href="/collections" className="text-forest">
-                  See the collection
-                </ArrowLink>
-              </div>
-            </Reveal>
           </div>
         </Container>
       </section>

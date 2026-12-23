@@ -152,23 +152,23 @@ function Standing({ product, first }: BandProps) {
 }
 
 /** Each colour chapter has its own way of showing the piece. */
-const layouts: Record<Tone, { Layout: (p: BandProps) => React.ReactNode; bg?: string }> = {
-  butter: { Layout: Bleed },
-  clay: { Layout: Doorway },
-  moss: { Layout: Lifted },
-  sand: { Layout: Unframed, bg: "bg-linen" },
-  forest: { Layout: Standing },
+const layouts: Record<Tone, (p: BandProps) => React.ReactNode> = {
+  butter: Bleed,
+  clay: Doorway,
+  moss: Lifted,
+  sand: Unframed,
+  forest: Standing,
 };
 
 /** One piece on the collection page, on its own colour. */
 export function PieceBand({ product, first }: BandProps) {
   const tone = toneStyles[product.tone];
-  const { Layout, bg } = layouts[product.tone];
+  const Layout = layouts[product.tone];
   return (
     <article
       aria-labelledby={`product-${product.slug}`}
       // No grain on the unframed band: it would show where the photo begins.
-      className={`relative ${bg ?? `grain ${tone.bg}`} ${tone.text}`}
+      className={`relative ${Layout === Unframed ? "" : "grain"} ${tone.bg} ${tone.text}`}
     >
       <Layout product={product} first={first} />
     </article>

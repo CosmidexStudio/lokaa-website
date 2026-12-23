@@ -19,7 +19,6 @@ export default function CollectionPage() {
   return (
     <>
       <PageIntro
-        eyebrow="The collection"
         title="Knits for every part of your day."
       >
         <p>

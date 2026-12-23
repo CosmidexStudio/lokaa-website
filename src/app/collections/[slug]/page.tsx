@@ -78,7 +78,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
     {
       label: "Care",
       value: (
-        <Link href="/merino#care" className="link-underline text-forest">
+        <Link href="/merino#care" className="link-underline">
           How to wash, dry and store merino
         </Link>
       ),
@@ -88,30 +88,31 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
   return (
     <article aria-labelledby="product-title">
       {/* Photographs, colours and ordering */}
-      <header className="bg-ivory pb-16 pt-24 md:pb-24 md:pt-32">
+      <header className={`pb-16 pt-24 md:pb-24 md:pt-32 ${tone.bg} ${tone.text}`}>
         <Container>
           <ProductShowcase
             name={product.name}
             colourways={product.colourways}
             photoRatio={product.photoRatio}
+            dark={tone.dark}
             footer={
-              <dl className="mt-8 border-b border-charcoal/15">
+              <dl className="mt-8 border-b border-current/20">
                 {facts.map((f) => (
                   <div
                     key={f.label}
-                    className="grid grid-cols-[5rem_1fr] gap-4 border-t border-charcoal/15 py-3.5"
+                    className="grid grid-cols-[5rem_1fr] gap-4 border-t border-current/20 py-3.5"
                   >
-                    <dt className="text-sm leading-relaxed text-charcoal/80">{f.label}</dt>
-                    <dd className="leading-relaxed text-charcoal">{f.value}</dd>
+                    <dt className="text-sm leading-relaxed">{f.label}</dt>
+                    <dd className="leading-relaxed">{f.value}</dd>
                   </div>
                 ))}
               </dl>
             }
           >
-            <nav aria-label="Breadcrumb" className="text-sm text-charcoal/80">
+            <nav aria-label="Breadcrumb" className="text-sm">
               <ol className="flex items-center gap-2.5">
                 <li>
-                  <Link href="/collections" className="link-underline inline-block py-1 text-forest">
+                  <Link href="/collections" className="link-underline inline-block py-1">
                     Collection
                   </Link>
                 </li>
@@ -121,27 +122,27 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             </nav>
             <h1
               id="product-title"
-              className="mt-4 font-serif text-[clamp(2.75rem,4.6vw,4.5rem)] font-light leading-[0.95] tracking-[-0.01em] text-forest"
+              className="mt-4 font-serif text-[clamp(3.25rem,6vw,6rem)] font-light leading-[0.88] tracking-[-0.02em]"
             >
               {product.name}
             </h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-charcoal/85">{product.tagline}</p>
-            <p className="mt-3 font-medium text-forest">{product.fabric}, machine knitted</p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed">{product.tagline}</p>
+            <p className="mt-3 font-medium">{product.fabric}, machine knitted</p>
           </ProductShowcase>
         </Container>
       </header>
 
       {/* Introduction */}
-      <section aria-label={`About the ${product.name}`} className={`grain py-20 md:py-28 ${tone.bg} ${tone.text}`}>
+      <section aria-label={`About the ${product.name}`} className="bg-ivory pt-20 text-forest md:pt-28">
         <Container className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <p className="font-serif text-[clamp(2.5rem,4.6vw,4.75rem)] font-light italic leading-[1]">
+            <p className="font-serif text-[clamp(2.5rem,4.6vw,4.75rem)] font-light leading-[1]">
               {product.statement}
             </p>
           </Reveal>
           <Reveal
             delay={0.15}
-            className="space-y-5 text-lg leading-relaxed lg:col-span-5 lg:col-start-8 lg:pt-3"
+            className="space-y-5 text-charcoal/85 text-lg leading-relaxed lg:col-span-5 lg:col-start-8 lg:pt-3"
           >
             {product.intro.map((p) => (
               <p key={p}>{p}</p>

@@ -11,7 +11,7 @@
  * ai-* are garment-only images generated from the real product photos and
  * checked against them (colour, wrap direction, hem, cuffs) before use.
  *
- * The only photographs that are not LOKAA's are the landscapes and the sheep,
+ * The only photographs that are not LOKAA's are the landscapes,
  * free-licence images from Unsplash (https://unsplash.com/license). No stock
  * photo of clothing is used.
  */
@@ -221,12 +221,7 @@ export const images = {
     focus: "50% 50%",
   },
 
-  // Landscapes and sheep (Unsplash)
-  sheepMist: {
-    src: unsplash("photo-1598883785173-a6a938f95c8c"),
-    alt: "Sheep grazing on a hillside in morning mist",
-    focus: "50% 70%",
-  },
+  // Landscapes (Unsplash)
   himalaya: {
     src: unsplash("photo-1518002054494-3a6f94352e9d"),
     alt: "Snow-capped Himalayan peaks above a hillside village in Nepal",

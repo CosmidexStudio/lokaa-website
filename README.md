@@ -19,8 +19,8 @@ npm run build && npm start
 |---|---|
 | `/` | Arch hero, the meaning of LOKAA, the collection as a sideways row, merino, how ordering works, the store |
 | `/collections` | One photo per piece, each with its own colour and layout, then how ordering works |
-| `/collections/[slug]` | Photos, colours, "Order on Instagram" (copies the message, opens the chat), fabric and care |
-| `/merino` | LOKAA's knits, why merino feels different, comparison, care (`#care`), questions |
+| `/collections/[slug]` | Opens in the piece's own colour. Photos (swipe, tap to zoom), colours, "Order on Instagram" (copies the message, opens the chat), fabric and care |
+| `/merino` | Why merino feels the way it does, care (`#care`), questions (`#questions`) |
 | `/our-story` | The meaning of *Loka*, philosophy, belief, Kathmandu |
 | `/contact` | Instagram message, address, directions, delivery |
 
@@ -38,7 +38,7 @@ npm run build && npm start
 ### Design system notes
 
 - **Arch frame** (`arch` utility): the rounded top of the LOKAA monogram, kept for page openings. Product pages keep photos rectangular so the whole piece shows.
-- **Colour chapters**: forest, moss, clay and butter are taken from the knits LOKAA posts. Each piece picks one via `tone` in `products.ts`.
+- **Colour chapters**: forest, moss, clay and butter are taken from the knits LOKAA posts. Each piece picks one via `tone` in `products.ts`, used on its collection band and at the top of its own page. Dark tones switch the header and order button to ivory.
 - **The yarn** (`src/components/knit`): one red thread drawn by scrolling, from the hero arch to the order button. `routes.ts` holds its path through each section; neighbouring sections must share the same exit and entry point. The red is used for nothing else.
 - **Knitted edges** (`KnitEdge`): stitches in the colour of the section below, with the arch as the motif. Used above merino and the footer. The last section of a page needs about 100px of extra space at the bottom for it.
 - **Coloured italics** are kept for the hero, merino and the page openings. Other headings stay plain.

@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Curtain, curtainScript } from "@/components/brand/Curtain";
+import { products, toneStyles } from "@/content/products";
 import { site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -87,6 +88,12 @@ const jsonLd = {
   sameAs: site.socials.map((s) => s.href),
 };
 
+/** Pages that open on a dark colour, where the header starts in ivory. */
+const darkPaths = [
+  "/merino",
+  ...products.filter((p) => toneStyles[p.tone].dark).map((p) => `/collections/${p.slug}`),
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -109,8 +116,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <SmoothScroll />
           </Suspense>
-          <Suspense fallback={<Header pathname={null} />}>
-            <Header />
+          <Suspense fallback={<Header pathname={null} darkPaths={darkPaths} />}>
+            <Header darkPaths={darkPaths} />
           </Suspense>
           <main id="main" className="flex-1">
             {children}

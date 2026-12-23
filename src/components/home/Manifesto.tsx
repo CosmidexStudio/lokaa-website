@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 
 import { useStill } from "@/lib/useStill";
 import { Logo } from "@/components/brand/Logo";
-import { Container, SectionLabel } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 
 /**
  * Large statement whose words light up one by one as you scroll.
@@ -39,7 +39,8 @@ export function Manifesto({
 
   return (
     <section
-      aria-labelledby={`${id}-label`}
+      id={id}
+      aria-label={label}
       className="grain relative overflow-hidden bg-forest-deep py-28 text-ivory md:py-44"
     >
       <div
@@ -50,13 +51,9 @@ export function Manifesto({
       </div>
 
       <Container className="relative">
-        <SectionLabel className="text-ivory/75">
-          <span id={`${id}-label`}>{label}</span>
-        </SectionLabel>
-
         <p
           ref={ref}
-          className="mt-12 max-w-[18ch] font-serif text-[clamp(2.4rem,6.2vw,6.25rem)] font-light leading-[1.02] tracking-[-0.01em] md:mt-16"
+          className="max-w-[18ch] font-serif text-[clamp(2.4rem,6.2vw,6.25rem)] font-light leading-[1.02] tracking-[-0.01em]"
         >
           {tokens.map((t, i) => (
             <Word key={i} progress={scrollYProgress} range={[i / n, (i + 1) / n]} em={t.em}>

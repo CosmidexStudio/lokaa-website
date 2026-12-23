@@ -64,9 +64,9 @@ const symbols = [
 
 export function CareSymbols() {
   return (
-    <ul className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 lg:grid-cols-2">
       {symbols.map((s) => (
-        <li key={s.label} className="flex flex-col items-center text-center">
+        <li key={s.label} className="flex flex-col items-start">
           <svg viewBox="0 0 80 80" aria-hidden="true" className="size-20 text-ivory md:size-24">
             {s.icon}
           </svg>

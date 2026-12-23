@@ -11,6 +11,7 @@ import { useStill } from "@/lib/useStill";
 import { ColourDots } from "@/components/collections/Colours";
 import { Yarn } from "@/components/knit/Yarn";
 import { ButtonLink } from "@/components/ui/primitives";
+import { RoundButton } from "@/components/ui/RoundButton";
 
 /** Size, frame and height on the line for each piece, in collection order. */
 const hung = [
@@ -161,43 +162,9 @@ export function CollectionRail() {
       </div>
 
       <div className="flex justify-end gap-3 px-5 pb-16 md:px-10 lg:motion-safe:hidden">
-        <MoveButton label="Previous piece" flip disabled={ends.start} onClick={() => move(-1)} />
-        <MoveButton label="Next piece" disabled={ends.end} onClick={() => move(1)} />
+        <RoundButton icon="previous" label="Previous piece" disabled={ends.start} onClick={() => move(-1)} />
+        <RoundButton icon="next" label="Next piece" disabled={ends.end} onClick={() => move(1)} />
       </div>
     </section>
-  );
-}
-
-function MoveButton({
-  label,
-  flip = false,
-  disabled,
-  onClick,
-}: {
-  label: string;
-  flip?: boolean;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  // aria-disabled, not disabled: the button keeps keyboard focus at the end of the row.
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      aria-disabled={disabled}
-      onClick={onClick}
-      className="grid size-14 cursor-pointer place-items-center rounded-full bg-forest text-ivory transition-colors duration-300 hover:bg-forest-deep aria-disabled:cursor-default aria-disabled:bg-sand aria-disabled:text-forest/50"
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className={`size-6 ${flip ? "-scale-x-100" : ""}`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <path d="M4 12h16M14 6l6 6-6 6" />
-      </svg>
-    </button>
   );
 }

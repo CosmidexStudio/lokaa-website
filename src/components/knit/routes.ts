@@ -14,7 +14,7 @@ export type RouteContext = {
 };
 
 /** Below this width sections stack, and the yarn keeps to the page edge. */
-const NARROW = 1024;
+export const NARROW = 1024;
 /** Distance from the page edge, inside the gutter, so yarn never crosses text. */
 export const edge = (vw: number) => (vw < 768 ? 9 : 19);
 

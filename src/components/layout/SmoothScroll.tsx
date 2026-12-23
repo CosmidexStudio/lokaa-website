@@ -23,9 +23,10 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Start each new page at the top.
+  // Start each new page at the top, or at the section the link points to.
   useEffect(() => {
-    getLenis()?.scrollTo(0, { immediate: true, force: true });
+    const section = document.getElementById(window.location.hash.slice(1));
+    getLenis()?.scrollTo(section ?? 0, { immediate: true, force: true });
   }, [pathname]);
 
   return null;

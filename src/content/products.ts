@@ -241,6 +241,6 @@ export const toneStyles: Record<Tone, { bg: string; text: string; accent: string
   butter: { bg: "bg-butter", text: "text-forest-deep", accent: "text-clay-deep", dark: false },
   clay: { bg: "bg-clay-deep", text: "text-ivory", accent: "text-butter", dark: true },
   moss: { bg: "bg-moss-deep", text: "text-ivory", accent: "text-butter", dark: true },
-  sand: { bg: "bg-sand", text: "text-forest-deep", accent: "text-clay-deep", dark: false },
+  sand: { bg: "bg-linen", text: "text-forest-deep", accent: "text-clay-deep", dark: false },
   forest: { bg: "bg-forest-deep", text: "text-ivory", accent: "text-butter", dark: true },
 };

@@ -10,18 +10,20 @@ import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { navigation, site } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 
-/** Routes whose first section is dark (ivory header text at the top). */
-const hasDarkOpening = (pathname: string | null) =>
-  pathname === "/merino";
+type HeaderProps = {
+  pathname?: string | null;
+  /** Routes whose first section is dark (ivory header text at the top). */
+  darkPaths: string[];
+};
 
-export function Header({ pathname }: { pathname?: string | null }) {
-  if (pathname !== undefined) return <HeaderView pathname={pathname} />;
-  return <HeaderWithPathname />;
+export function Header({ pathname, darkPaths }: HeaderProps) {
+  if (pathname !== undefined) return <HeaderView pathname={pathname} darkPaths={darkPaths} />;
+  return <HeaderWithPathname darkPaths={darkPaths} />;
 }
 
-function HeaderWithPathname() {
+function HeaderWithPathname({ darkPaths }: { darkPaths: string[] }) {
   const pathname = usePathname();
-  return <HeaderView pathname={pathname} />;
+  return <HeaderView pathname={pathname} darkPaths={darkPaths} />;
 }
 
 function isActive(pathname: string | null, href: string) {
@@ -29,7 +31,7 @@ function isActive(pathname: string | null, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-function HeaderView({ pathname }: { pathname: string | null }) {
+function HeaderView({ pathname, darkPaths }: { pathname: string | null; darkPaths: string[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -58,7 +60,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
     };
   }, [open]);
 
-  const overlay = hasDarkOpening(pathname) && !scrolled;
+  const overlay = pathname !== null && darkPaths.includes(pathname) && !scrolled;
   const light = overlay || open; // ivory text on a dark background
   const bare = !scrolled || open; // no bar behind the header at the very top
 

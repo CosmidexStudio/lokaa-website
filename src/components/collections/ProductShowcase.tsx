@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
 
 import type { Colourway } from "@/content/products";
 import { copyText, orderMessage } from "@/lib/order";
 import { site } from "@/lib/site";
+import { useStill } from "@/lib/useStill";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
+import { PhotoViewer } from "@/components/collections/PhotoViewer";
 
 type ProductShowcaseProps = {
   name: string;
@@ -18,6 +19,8 @@ type ProductShowcaseProps = {
   children: ReactNode;
   /** Fabric, fit and care, rendered below the order button. */
   footer: ReactNode;
+  /** The page colour is dark, so controls are drawn in ivory. */
+  dark: boolean;
 };
 
 type CopyState = "idle" | "copied" | "failed";
@@ -37,11 +40,15 @@ export function ProductShowcase({
   photoRatio,
   children,
   footer,
+  dark,
 }: ProductShowcaseProps) {
   const [colourIndex, setColourIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [copy, setCopy] = useState<CopyState>("idle");
   const [barVisible, setBarVisible] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const stage = useRef<HTMLUListElement>(null);
+  const still = useStill();
   const orderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,7 +83,6 @@ export function ProductShowcase({
   }, []);
 
   const colour = colourways[colourIndex];
-  const photo = colour.images[photoIndex] ?? colour.images[0];
   const message = orderMessage(name, colour.name);
 
   const chooseColour = (i: number) => {
@@ -84,6 +90,11 @@ export function ProductShowcase({
     setPhotoIndex(0);
     setCopy("idle");
     window.history.replaceState(null, "", `#${colourways[i].id}`);
+  };
+
+  const showPhoto = (i: number, instant = still) => {
+    const el = stage.current;
+    el?.scrollTo({ left: i * el.clientWidth, behavior: instant ? "instant" : "smooth" });
   };
 
   const onOrder = () => {
@@ -101,17 +112,17 @@ export function ProductShowcase({
 
           <div className="order-3 lg:mt-8">
             {colourways.length === 1 ? (
-              <p className="flex items-center gap-3 text-charcoal">
+              <p className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="size-6 rounded-full ring-1 ring-black/10"
+                  className="size-6 rounded-full ring-1 ring-ivory/70"
                   style={{ backgroundColor: colour.swatch }}
                 />
                 {colour.name}
               </p>
             ) : (
               <fieldset>
-                <legend className="text-sm text-charcoal/85">Choose a colour</legend>
+                <legend className="text-sm">Choose a colour</legend>
                 <div className="mt-3 flex flex-wrap gap-3">
                   {colourways.map((c, i) => {
                     const selected = i === colourIndex;
@@ -123,8 +134,10 @@ export function ProductShowcase({
                         aria-pressed={selected}
                         className={`flex min-h-11 items-center gap-3 rounded-full border py-2 pl-2.5 pr-5 text-sm transition-colors duration-300 ${
                           selected
-                            ? "border-forest bg-forest text-ivory"
-                            : "border-charcoal/30 text-charcoal hover:border-forest"
+                            ? dark
+                              ? "border-ivory bg-ivory text-forest-deep"
+                              : "border-forest-deep bg-forest-deep text-ivory"
+                            : "border-current/40 hover:border-current"
                         }`}
                       >
                         <span
@@ -141,19 +154,19 @@ export function ProductShowcase({
             )}
 
             <div ref={orderRef} className="mt-7">
-              <OrderButton onOrder={onOrder} className="w-full px-8" />
+              <OrderButton onOrder={onOrder} className="w-full px-8" light={dark} />
             </div>
-            <p className="mt-3 text-sm text-charcoal/80">
+            <p className="mt-3 text-sm">
               Message us for price, sizes and availability.
             </p>
 
-            <div className="mt-6 border-l-2 border-clay bg-sand/50 px-5 py-4">
-              <p className="text-sm text-charcoal/80" role="status">
+            <div className={`mt-6 px-5 py-4 ${dark ? "bg-ivory/10" : "bg-ivory/50"}`}>
+              <p className="text-sm" role="status">
                 {copy === "copied" && "Message copied. Paste it into the chat:"}
                 {copy === "failed" && "Copy this message into the chat:"}
                 {copy === "idle" && "We’ll copy this message for you to paste into the chat:"}
               </p>
-              <p className="mt-2 select-all font-serif text-xl leading-snug text-forest">
+              <p className="mt-2 select-all font-serif text-xl leading-snug">
                 {message}
               </p>
             </div>
@@ -164,30 +177,50 @@ export function ProductShowcase({
 
         <div className="order-2 min-w-0 lg:order-1 lg:flex lg:gap-4">
           <div
-            className="relative overflow-hidden aspect-[var(--ratio)] bg-sand lg:order-2 lg:w-[min(46vw,46rem,calc((100svh-9rem)*var(--ratio)))]"
+            className="relative -mx-5 bg-ivory/20 md:-mx-10 lg:order-2 lg:mx-0 lg:w-[min(48vw,48rem,calc((100svh-9rem)*var(--ratio)))]"
             style={{ ["--ratio" as string]: photoRatio }}
           >
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={photo.src}
-                className="absolute inset-0"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  preload={colourIndex === 0 && photoIndex === 0}
-                  quality={85}
-                  sizes="(min-width: 1024px) 46vw, 100vw"
-                  className="object-cover"
-                  style={{ objectPosition: photo.focus }}
-                />
-              </motion.div>
-            </AnimatePresence>
+            <ul
+              key={colour.id}
+              ref={stage}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                if (el.clientWidth) setPhotoIndex(Math.round(el.scrollLeft / el.clientWidth));
+              }}
+              className="flex aspect-[var(--ratio)] snap-x snap-mandatory animate-fade-in overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {colour.images.map((img, i) => (
+                <li key={img.src} className="h-full w-full shrink-0 snap-center" inert={i !== photoIndex}>
+                  <button
+                    type="button"
+                    onClick={() => setViewing(true)}
+                    className="relative block h-full w-full cursor-zoom-in outline-offset-[-6px]"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      preload={colourIndex === 0 && i === 0}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      quality={85}
+                      sizes="(min-width: 1024px) 48vw, 100vw"
+                      className="object-cover"
+                      style={{ objectPosition: img.focus }}
+                    />
+                    <span className="sr-only">. Open larger</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-4 right-4 grid size-12 place-items-center rounded-full bg-ivory/90 text-forest"
+            >
+              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6" />
+              </svg>
+            </span>
           </div>
 
           <ul
@@ -200,11 +233,11 @@ export function ProductShowcase({
                 <li key={img.src} className="shrink-0">
                   <button
                     type="button"
-                    onClick={() => setPhotoIndex(i)}
+                    onClick={() => showPhoto(i)}
                     aria-pressed={selected}
                     aria-label={`Show photo ${i + 1} of ${colour.images.length}`}
-                    className={`relative block h-20 w-16 overflow-hidden transition-shadow duration-300 ${
-                      selected ? "ring-2 ring-forest" : "hover:ring-1 hover:ring-forest/50"
+                    className={`relative block h-20 w-16 cursor-pointer overflow-hidden bg-ivory/20 transition-shadow duration-300 ${
+                      selected ? "ring-2 ring-current" : "hover:ring-1 hover:ring-current/60"
                     }`}
                   >
                     <Image
@@ -212,6 +245,7 @@ export function ProductShowcase({
                       alt=""
                       fill
                       sizes="80px"
+                      loading="eager"
                       className="object-cover"
                       style={{ objectPosition: img.focus }}
                     />
@@ -223,10 +257,23 @@ export function ProductShowcase({
         </div>
       </div>
 
+      {viewing && (
+        <PhotoViewer
+          photos={colour.images}
+          start={photoIndex}
+          label={`${name} in ${colour.name}: photos`}
+          onClose={(i) => {
+            setViewing(false);
+            setPhotoIndex(i);
+            showPhoto(i, true);
+          }}
+        />
+      )}
+
       {/* Phones: order bar */}
       <div
         inert={!barVisible}
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-charcoal/10 bg-ivory/95 px-5 pt-3 backdrop-blur-md transition-transform duration-500 ease-editorial pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-charcoal/10 bg-ivory/95 text-charcoal px-5 pt-3 backdrop-blur-md transition-transform duration-500 ease-editorial pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden ${
           barVisible ? "translate-y-0" : "translate-y-full"
         }`}
       >
@@ -248,10 +295,13 @@ function OrderButton({
   onOrder,
   className,
   short = false,
+  light = false,
 }: {
   onOrder: () => void;
   className: string;
   short?: boolean;
+  /** Ivory, for dark page colours. */
+  light?: boolean;
 }) {
   return (
     <a
@@ -259,7 +309,9 @@ function OrderButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onOrder}
-      className={`eyebrow inline-flex min-h-12 items-center justify-center gap-3 bg-forest py-4 text-ivory transition-colors duration-500 ease-editorial hover:bg-forest-deep ${className}`}
+      className={`eyebrow inline-flex min-h-12 items-center justify-center gap-3 py-4 transition-colors duration-500 ease-editorial ${
+        light ? "bg-ivory text-forest-deep hover:bg-paper" : "bg-forest text-ivory hover:bg-forest-deep"
+      } ${className}`}
     >
       <InstagramIcon />
       {short ? "Order" : "Order on Instagram"}

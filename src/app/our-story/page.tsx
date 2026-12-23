@@ -23,11 +23,8 @@ export default function OurStoryPage() {
       <header className="relative overflow-hidden bg-ivory pb-20 pt-32 md:pb-28 md:pt-40">
         <Container className="grid items-end gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="eyebrow animate-fade-in text-forest" style={{ ["--delay" as string]: "100ms" }}>
-              Our story
-            </p>
             <h1
-              className="mt-10 animate-fade-in font-serif text-[clamp(3.5rem,9vw,10rem)] font-light leading-[0.88] tracking-[-0.02em] text-forest"
+              className="animate-fade-in font-serif text-[clamp(3.5rem,9vw,10rem)] font-light leading-[0.88] tracking-[-0.02em] text-forest"
               style={{ ["--delay" as string]: "200ms" }}
             >
               A word that <span className="italic text-clay">means the world.</span>
